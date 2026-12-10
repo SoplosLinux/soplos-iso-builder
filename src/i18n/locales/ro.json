@@ -1,0 +1,333 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Minimizează",
+      "maximize": "Maximizează",
+      "restore": "Restaurează",
+      "close": "Închide"
+    }
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Anulează",
+    "close": "Închide"
+  },
+  "sidebar": {
+    "switchToLight": "Treci la tema deschisă",
+    "switchToDark": "Treci la tema închisă",
+    "interfaceLanguage": "Limba acestei ferestre",
+    "aboutTooltip": "Despre Soplos ISO Builder (F1)"
+  },
+  "about": {
+    "version": "Versiunea {version}",
+    "tagline": "Instrumentul care creează ISO-urile Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Licențiat sub GPL-3.0 sau ulterioară"
+  },
+  "tabs": {
+    "cover": { "label": "Pagina de start" },
+    "edition": { "label": "Ediții", "title": "Ediții" },
+    "prepare": { "label": "Pregătire", "title": "Pregătește sistemul" },
+    "build": { "label": "Construire", "title": "Construiește ISO-ul" },
+    "history": { "label": "Istoric", "title": "ISO-uri construite" }
+  },
+  "cover": {
+    "tagline": "Transformă un Soplos instalat într-o mașină virtuală într-un ISO live.",
+    "needs": "De ce are nevoie",
+    "needVm": "Soplos Linux instalat într-o mașină virtuală și pregătit cu utilizatorul {user}. Dacă acel utilizator nu există, constructorul îl creează.",
+    "needSpace": "Spațiu liber în /home: cel puțin cât ocupă sistemul, pentru copia lui.",
+    "needNet": "Internet, pentru a instala ce lipsește.",
+    "wizard": {
+      "title": "Creează-mi ediția",
+      "text": "Pas cu pas, pentru cine își face propria ediție Soplos cu alt desktop. ISO-ul ei este verificat de Soplos înainte de a deveni oficial."
+    },
+    "ready": "Acest sistem este gata de construit",
+    "todo": "De făcut înainte de a construi: {count}",
+    "prepare": "Pregătește sistemul"
+  },
+  "home": {
+    "status": {
+      "ready": "Gata de construit",
+      "todo": "Mai este ceva de făcut înainte de a construi"
+    },
+    "change": "Schimbă",
+    "goBuild": "Mergi la Construire",
+    "todo": "De făcut înainte de a construi",
+    "advice": "Recomandat",
+    "allChecks": "Toate verificările",
+    "fix": {
+      "copy": "Copiază",
+      "copied": "Copiat",
+      "do": "Execută",
+      "confirm": "Constructorul va rula aceasta ca administrator:",
+      "confirmDanger": "Acești utilizatori și toate fișierele lor vor fi șterse, fără cale de întoarcere: {users}.",
+      "showCommand": "Vezi ce rulează",
+      "hideCommand": "Ascunde",
+      "blocked": {
+        "loginAsLiveUser": "Închide sesiunea și intră ca {user} pentru a o face: un utilizator nu poate fi șters cât timp sesiunea lui e deschisă."
+      },
+      "packages": {
+        "title": "Instalează uneltele care lipsesc",
+        "text": "Construirea folosește programe care nu sunt încă instalate în acest sistem."
+      },
+      "recommended": {
+        "title": "Instalează pachetele recomandate",
+        "text": "Nu sunt necesare pentru a construi, dar ISO-ul este mai bun cu ele: firmware-ul NVIDIA îl face să pornească pe plăcile începând cu Turing, iar soplos-release ține la zi fișierele de identitate ale sistemului."
+      },
+      "privilege": {
+        "title": "Instalează sudo",
+        "text": "Partea construirii care cere drepturi de administrator rulează cu sudo sau pkexec, și niciunul nu este instalat."
+      },
+      "kernelFiles": {
+        "title": "Restabilește fișierele nucleului în uz",
+        "text": "Lipsește /boot/vmlinuz-{kernel} sau /boot/initrd.img-{kernel}. Reinstalează acel nucleu (Kernel Installer o poate face) sau pornește sistemul cu un nucleu instalat."
+      },
+      "identity": {
+        "title": "Construiește din sistemul potrivit",
+        "text": "Fișierele de identitate ale acestui sistem aparțin altei ediții decât cea aleasă. Alege în Ediții ediția acestui sistem sau construiește din mașina virtuală a ediției alese."
+      },
+      "liveUser": {
+        "title": "Creează utilizatorul {user}",
+        "text": "ISO-ul se face din sesiunea lui {user}, utilizatorul sesiunii live. Constructorul îl creează ca în VM-urile Soplos: fără parolă și cu drepturi de administrator fără parolă. Apoi închide sesiunea și intră ca {user}."
+      },
+      "otherUsers": {
+        "title": "Elimină ceilalți utilizatori",
+        "text": "Acești utilizatori ar intra în ISO cu fișierele lor: {users}."
+      },
+      "microcode": {
+        "title": "Instalează microcodul procesorului",
+        "text": "Initrd-ul sesiunii live poartă microcodul procesoarelor Intel și AMD, iar în acest sistem nu este instalat niciunul."
+      },
+      "space": {
+        "title": "Eliberează spațiu",
+        "text": "Copia sistemului cere aproximativ {used}, iar în /home sunt liberi doar {free}."
+      },
+      "displayManager": {
+        "title": "Instalează managerul de sesiune {name}",
+        "text": "Ediția folosește {name} și nu este în acest sistem. Instalează pachetul lui."
+      }
+    }
+  },
+  "build": {
+    "summary": "ISO-ul va fi creat ca {path}. Copia sistemului cere aproximativ {used}, iar în /home sunt liberi {free}.",
+    "stage": {
+      "prepare": { "title": "Pregătire", "text": "Fișierele ISO-ului, setările desktopului și initrd-ul sesiunii live." },
+      "copy": { "title": "Copierea sistemului", "text": "O copie curată, fără urmele de utilizare." },
+      "compress": { "title": "Comprimarea", "text": "Copia devine squashfs, imaginea sesiunii live." },
+      "iso": { "title": "Crearea ISO-ului", "text": "ISO-ul bootabil; fișierele de lucru se șterg." }
+    },
+    "version": "Versiune",
+    "date": "Data lansării",
+    "identityTitle": "Ce spune ISO despre sistem",
+    "identitySummary": "ISO va spune {name} {version}, lansat la {date}.",
+    "identityModified": "Modificat",
+    "identityRestore": "Restabilește",
+    "identityText": "Le poți edita pe oricare: ce scrii este ceea ce poartă ISO. Aceste fișiere se scriu în copia sistemului, nu în acesta: identitatea (os-release, lsb-release, issue) și metainfo al distribuției, pe care centrele de software o afișează cu versiunile ei. Versiunile din metainfo sunt înlocuite cu cea a acestei construiri: lista nu crește.",
+    "start": "Construiește ISO",
+    "hint": "Construirea rulează ca administrator și face modificări reale. Durează mult și are nevoie de spațiul liber indicat mai sus. Versiunea scrisă aici este și cea pe care ISO o poartă în os-release, lsb-release și issue, deci un sistem din 2026.12 poate construi un ISO din 2027.01.",
+    "finished": "Construire încheiată.",
+    "buildFailed": "Construirea s-a oprit cu o eroare. Bara de jos are detaliile.",
+    "buildCancelled": "Construire anulată.",
+    "blocked": "O verificare a sistemului eșuează. Rezolv-o în Pregătire înainte de a construi.",
+    "confirmTitle": "Construiești {edition}?",
+    "confirmText": "Constructorul va face modificări reale ca administrator: creează arborele ISO în /home/iso, initrd, o copie a acestui sistem în /home/live-build (ștearsă la sfârșit) și ISO {path}. Durează mult. Poți anula din bara de jos.",
+    "confirmButton": "Construiește",
+    "details": "Detalii tehnice"
+  },
+  "history": {
+    "none": "Încă nu există niciun ISO în /home/{user}.",
+    "open": "Deschide folderul",
+    "reload": "Citește din nou"
+  },
+  "edition": {
+    "available": "Ediții",
+    "thisSystem": "Acest sistem",
+    "name": "Nume",
+    "codename": "Nume de cod",
+    "version": "Versiune",
+    "isoFile": "Fișier ISO",
+    "volume": "Eticheta volumului",
+    "liveUser": "Utilizator live",
+    "desktop": "Desktop",
+    "displayManager": "Managerul de sesiune",
+    "details": "Detalii",
+    "copyRules": "Regulile copiei",
+    "cleanupItems": "Elemente curățate în copie",
+    "loadError": "Edițiile nu au putut fi citite.",
+    "hint": "Datele fiecărei ediții se citesc din /usr/share/soplos-iso-builder/editions și din ~/.config/soplos-iso-builder/editions; o ediție nouă are nevoie doar de propriul fișier, iar butonul de mai sus îl creează.",
+    "identity": {
+      "title": "Fișierele de identitate și metainfo ale ediției",
+      "official": "Pachetul soplos-release le aduce cu versiunea acestui sistem. Construirea le scrie din nou în copie, cu versiunea și data alese la construire, deci acest sistem nu este modificat.",
+      "draft": "Constructorul le scrie în copia sistemului; ediția rămâne Soplos."
+    },
+    "new": {
+      "button": "Ediție nouă",
+      "title": "Ediție nouă",
+      "codenameHint": "litere mici, cifre și cratime",
+      "create": "Creează",
+      "saved": "Ediția a fost salvată în {path}",
+      "sessionNone": "Nu a fost găsit niciun manager de sesiune în acest sistem. Sunt oferite cele obișnuite.",
+      "sessionUnknown": "Soplos Linux Installer nu cunoaște acest manager de sesiune: după instalare, utilizatorul live ar continua să intre fără parolă. Nu este blocat."
+    }
+  },
+  "official": {
+    "title": "ISO-urile mele",
+    "intro": "ISO-urile tale se fac din această mașină așa cum este: builderul nu creează, nu înlocuiește și nu repară nimic. Face doar ce alegi aici.",
+    "thisSystem": "acest sistem",
+    "saved": "Salvat",
+    "unsaved": "Există modificări nesalvate",
+    "save": "Salvează",
+    "reset": "Valori implicite",
+    "resetTitle": "Înapoi la valorile implicite",
+    "resetText": "Setările tale pentru {name} sunt înlocuite cu cele ale scripturilor obișnuite.",
+    "build": "Construiește ISO",
+    "buildTitle": "Construiește {name} {version}",
+    "buildText": "Construcția rulează ca administrator: copiază acest sistem, face squashfs-ul și lasă ISO-ul în {path}. Înainte se salvează setările tale.",
+    "change": "Schimbă",
+    "close": "Închide",
+    "phases": {
+      "dconf": "Setările GNOME",
+      "skel": "Setările desktopului",
+      "initrd": "Initrd",
+      "copy": "Copia sistemului",
+      "squashfs": "Compresie",
+      "iso": "ISO"
+    },
+    "iso": {
+      "heading": "ISO-ul",
+      "version": "Versiune",
+      "date": "Data lansării (goală: ziua construcției)",
+      "name": "Numele fișierului ({version} este versiunea)",
+      "folder": "Dosarul în care rămâne",
+      "volume": "Numele volumului",
+      "hostname": "Numele calculatorului în sesiunea live",
+      "liveUser": "Utilizatorul sesiunii live",
+      "compression": "Compresie"
+    },
+    "desktop": {
+      "heading": "Setările desktopului",
+      "summaryOff": "Nu se ating: /etc/skel intră în ISO așa cum îl ai",
+      "summaryGnome": "Setările GNOME ale lui {user} se salvează pentru utilizatorii noi",
+      "summaryFiles": "{count} fișiere ale lui {user} se salvează pentru utilizatorii noi",
+      "gnome": "Salvează setările GNOME pentru utilizatorii noi",
+      "gnomeHelp": "Ca scriptul gsettings: desktopul acestui utilizator trece în /etc/skel, fără tastatură, istorice sau monitoare.",
+      "files": "Salvează setările desktopului pentru utilizatorii noi",
+      "filesHelp": "Fișierele din listă se copiază din home-ul acestui utilizator în /etc/skel, cu care pornește fiecare utilizator nou.",
+      "user": "Utilizator",
+      "fileList": "Fișierele care se copiază (unul pe linie, din home)",
+      "links": "Legăturile pe care le va avea /etc/skel (una pe linie: cale -> destinație)",
+      "clean": "Scoate monitoarele și căile acestei mașini",
+      "cleanHelp": "Ca fiecare utilizator nou să folosească monitoarele propriului calculator.",
+      "live": "Dă utilizatorului live aceleași setări GNOME",
+      "liveHelp": "Sesiunea live pornește cu setările salvate pentru utilizatorii noi."
+    },
+    "boot": {
+      "heading": "Pornirea sesiunii live",
+      "summaryOn": "Initrd-ul și kernelul se refac cu kernelul în uz",
+      "summaryOff": "Se folosesc initrd-ul și kernelul pe care le ai în /home/iso/boot",
+      "make": "Refă initrd-ul și kernelul",
+      "makeHelp": "Ca scriptul initrd. Nebifat, în ISO intră ce ai în /home/iso/boot.",
+      "tree": "/home/iso nu se schimbă niciodată: GRUB, tema lui și restul intră în ISO așa cum le ai."
+    },
+    "copy": {
+      "heading": "Ce intră în ISO",
+      "summary": "{excludes} reguli lasă lucruri afară · {cleanup} lucruri se șterg din copie",
+      "excludes": "Ce nu se copiază (o regulă rsync pe linie)",
+      "cleanup": "Ce se șterge din copie (o cale pe linie; * înseamnă orice nume dintr-un dosar)",
+      "includes": "Ce se copiază întotdeauna (o regulă pe linie)",
+      "builder": "Scoate ISO Builder din ISO",
+      "builderHelp": "Este instalat pe această mașină pentru construcție; ISO-ul nu are nevoie de el.",
+      "gdm": "Verifică dacă gdm3 are toate bibliotecile",
+      "gdmHelp": "Ca scriptul iso din Boro: dacă ecranul de autentificare nu ar porni, construcția se oprește."
+    },
+    "identity": {
+      "heading": "Identitatea sistemului",
+      "summaryNone": "Cea a acestei mașini, cu versiunea {version}",
+      "summarySome": "{count} fișiere cu textul tău",
+      "help": "Aceste fișiere spun ce sistem și ce versiune este ISO-ul. Intră așa cum le are această mașină, cu versiunea {version} în os-release, lsb-release și metainfo. Dacă editezi unul, intră textul tău așa cum este.",
+      "asSystem": "Cu versiunea {version}",
+      "mine": "Textul tău",
+      "edit": "Editează",
+      "undo": "Folosește-l pe cel al acestei mașini",
+      "missing": "Nu există pe această mașină"
+    },
+    "isos": {
+      "heading": "ISO-uri în {folder}",
+      "none": "Încă nu există niciun ISO în acel dosar.",
+      "open": "Deschide dosarul",
+      "reload": "Citește din nou"
+    }
+  },
+  "jobs": {
+    "close": "Închide",
+    "hideLog": "Ascunde detalii",
+    "showLog": "Afișează detalii",
+    "done": "Finalizat",
+    "failed": "Eroare",
+    "cancelled": "Anulat",
+    "notify": {
+      "done": "ISO-ul este gata",
+      "failed": "Construcția ISO-ului a eșuat",
+      "cancelled": "Construcția ISO-ului a fost anulată",
+      "seeLog": "Detaliile sunt în bara de jos a Soplos ISO Builder."
+    },
+    "steps": {
+      "build": "Construirea ISO",
+      "dconf": "Pasul {index} din {total}: setările GNOME în /etc/skel",
+      "tree": "Pasul {index} din {total}: arborele ISO-ului",
+      "skel": "Pasul {index} din {total}: setările desktopului în /etc/skel",
+      "initrd": "Pasul {index} din {total}: initrd live",
+      "copy": "Pasul {index} din {total}: copia sistemului",
+      "cleanup": "Pasul {index} din {total}: curățarea copiei",
+      "squashfs": "Pasul {index} din {total}: squashfs",
+      "iso": "Pasul {index} din {total}: ISO",
+      "finish": "Pasul {index} din {total}: final"
+    }
+  },
+  "report": {
+    "failed": "Sistemul nu a putut fi citit.",
+    "checkAgain": "Verifică din nou",
+    "check": {
+      "privilege": { "ok": "S-a găsit sudo sau pkexec: partea privilegiată poate rula ca root", "fail": "Nu s-a găsit nici sudo, nici pkexec" },
+      "tool": { "ok": "{name} este instalat", "fail": "{name} nu este instalat (pachetul {package})" },
+      "package": { "ok": "{name} este instalat", "warn": "{name} nu este instalat: este necesar ca ISO-ul să pornească pe plăcile NVIDIA începând cu Turing (initrd-ul poartă firmware-ul lor GSP)" },
+      "displayManager": { "ok": "Managerul de sesiune {name} este instalat", "fail": "Managerul de sesiune {name} nu a fost găsit" },
+      "kernel": { "ok": "Nucleul {kernel}: /boot/vmlinuz-{kernel} există", "fail": "Lipsește /boot/vmlinuz-{kernel}" },
+      "initrdLink": { "ok": "/boot/initrd.img-{kernel} există", "fail": "Lipsește /boot/initrd.img-{kernel}" },
+      "microcode": { "ok": "Microcod găsit: {dirs}", "warn": "Niciun folder de microcod în /lib/firmware (intel-ucode sau amd-ucode)" },
+      "grubPlatforms": { "ok": "GRUB pentru BIOS și UEFI este instalat (grub-pc-bin și grub-efi-amd64-bin)", "fail": "Lipsește GRUB pentru BIOS sau UEFI: trebuie instalat {packages}" },
+      "identityDraft": { "ok": "Sistemul poartă identitatea {name} ({codename}); constructorul o scrie pe cea a ediției în copie" },
+      "lsbDraft": { "ok": "lsb-release spune {codename}; constructorul îl scrie pe cel al ediției în copie" },
+      "releaseDraft": { "warn": "soplos-release {version} este instalat: o actualizare a lui ar readuce identitatea {codename} până când ediția are propriul depozit" },
+      "identity": { "ok": "os-release spune {name} {version} ({codename}), cum cere ediția", "fail": "os-release spune {name} {version} ({codename}); ediția cere {expected}" },
+      "lsb": { "ok": "lsb-release spune {codename} {version}", "fail": "lsb-release spune {codename} {version}; ediția cere {expected}" },
+      "release": { "ok": "Pachetul soplos-release {version} este instalat", "warn": "Pachetul soplos-release nu este instalat: nimeni nu întreține fișierele de identitate ale sistemului" },
+      "liveUser": { "ok": "Utilizatorul live {user} există", "fail": "Utilizatorul {user} nu există: sistemul din care se construiește trebuie instalat cu utilizatorul {user} și parola {user}" },
+      "otherUsers": { "ok": "Niciun alt utilizator: nimic personal nu intră în ISO", "warn": "Acest sistem are alți utilizatori ({users}): fișierele și conturile lor ar intra în ISO" },
+      "space": { "ok": "{free} liberi în /home; sistemul folosește {used}", "warn": "Doar {free} liberi în /home; sistemul folosește {used}" },
+      "tree": { "ok": "{path} există", "warn": "{path} nu există: constructorul îl creează" },
+      "workDir": { "ok": "{path} este liber", "warn": "{path} există de la altă construire: se golește" }
+    },
+    "initrd": {
+      "kernel": "Nucleul în uz",
+      "found": "găsit",
+      "missing": "negăsit",
+      "storage": "Drivere de stocare și USB",
+      "graphics": "Drivere grafice",
+      "input": "Drivere de intrare",
+      "firmware": "Foldere de firmware",
+      "noCurrent": "Încă nu există"
+    },
+    "copy": {
+      "workDir": "Folder de lucru",
+      "rulesTitle": "Regulile rsync ({count})",
+      "cleanupTitle": "Șters din copie, din home-ul lui {user} și din alte locuri",
+      "nothing": "Nimic"
+    },
+    "iso": {
+      "none": "Nu există",
+      "treeValue": "{present} din {total} fișiere statice sunt acolo",
+      "treeNone": "Nu există: constructorul îl creează"
+    }
+  }
+}

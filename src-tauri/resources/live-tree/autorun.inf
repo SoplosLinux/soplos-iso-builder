@@ -1,0 +1,4 @@
+[Autorun]
+label=Soplos Linux Live
+icon=soplos.ico
+open=start.bat

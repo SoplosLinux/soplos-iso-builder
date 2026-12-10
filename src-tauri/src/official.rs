@@ -1,0 +1,599 @@
+// The official ISOs of Soplos (Boro, Tyron and Tyson), built as they always were: from the
+// machine as it is. Nothing here generates or fixes anything. The tree of the ISO (/home/iso),
+// /etc/skel, the identity of the system and the home of the live user are the user's work and
+// are used as they are; the build writes only what the user chose in the window.
+//
+// The settings of each edition are the user's: the first time they are the ones of the scripts
+// the ISOs were made with (`iso_scripts` of each edition), and once saved they are read from
+// ~/.config/soplos-iso-builder/official/<codename>.json. The window sends them whole to the
+// helper, which checks them again: it runs as root and does not trust them more than a file.
+
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+
+/// The editions of this section.
+pub const OFFICIAL: [&str; 3] = ["boro", "tyron", "tyson"];
+
+/// Compressions mksquashfs knows and the user can choose.
+pub const COMPRESSIONS: [&str; 4] = ["xz", "zstd", "gzip", "lz4"];
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct OfficialConfig {
+    pub codename: String,
+    /// The version of this ISO: it goes in the name of the file.
+    pub version: String,
+    /// The name of the ISO file; `{version}` is replaced by the version.
+    pub iso_name: String,
+    pub volume_id: String,
+    /// The folder where the ISO is left, and the user who owns it.
+    pub output_dir: String,
+    pub owner: String,
+    /// What /etc/hostname says in the ISO.
+    pub hostname: String,
+    /// The user of the live session, in the copy.
+    pub live_user: String,
+    /// Script `gsettings` (Boro): the settings of GNOME of `dconf_user` compiled to /etc/skel.
+    pub dconf_to_skel: bool,
+    pub dconf_user: String,
+    /// The settings of the desktop of `skel_user` copied, file by file, to /etc/skel (Tyron and
+    /// Tyson, as `gsettings` does for Boro): the files of `skel_files`, the links of
+    /// `skel_links` ("path -> target") and, with `skel_clean`, the names of the monitors and the
+    /// paths of this machine taken out of them.
+    #[serde(default)]
+    pub files_to_skel: bool,
+    #[serde(default)]
+    pub skel_user: String,
+    #[serde(default)]
+    pub skel_files: Vec<String>,
+    #[serde(default)]
+    pub skel_links: Vec<String>,
+    #[serde(default)]
+    pub skel_clean: bool,
+    /// The dconf of /etc/skel copied to the live user in the copy (script `iso` of Boro).
+    pub dconf_to_live_user: bool,
+    /// Script `initrd`: the initrd and the kernel of the live session made again in /home/iso/boot.
+    pub make_initrd: bool,
+    /// Rules of rsync, as `--exclude=` and `--include=`.
+    pub excludes: Vec<String>,
+    pub includes: Vec<String>,
+    /// Paths removed from the copy (a `*` matches any name inside one folder).
+    pub cleanup: Vec<String>,
+    /// The session manager of GNOME must have all its libraries in the copy (script `iso` of Boro).
+    pub check_gdm: bool,
+    /// ISO Builder is installed in the machine and is taken out of the copy.
+    pub remove_builder: bool,
+    pub compression: String,
+    /// The date of the release, `2027-01-15`, for the metainfo; empty is the day of the build.
+    #[serde(default)]
+    pub release_date: String,
+    /// Files of identity written in the copy as the user wrote them (path -> text). The others
+    /// are the ones of the machine with the version of this ISO in them (`with_version`).
+    #[serde(default)]
+    pub identity: BTreeMap<String, String>,
+}
+
+/// The rules of rsync the three scripts share.
+const SHARED_EXCLUDES: [&str; 22] = [
+    "/dev/*",
+    "/proc/*",
+    "/sys/*",
+    "/tmp/*",
+    "/run/*",
+    "/mnt/*",
+    "/media/*",
+    "/lost+found",
+    "/home/live-build",
+    "/home/iso",
+    "/var/log/*",
+    "/.distro/*",
+    "/var/cache/*",
+    "/var/tmp/*",
+    "/var/lib/apt/lists/*",
+    "/var/lib/dkms/*",
+    "/home/*/.bash_history",
+    "/home/*/.local/share/flatpak/*",
+    "/home/*/.xsession-errors*",
+    "/home/*/.zsh_history",
+    "/root/.cache/*",
+    "/root/.bash_history",
+];
+
+const SHARED_TAIL: [&str; 9] = [
+    "/usr/share/doc/*",
+    "/usr/src/*",
+    "/usr/include/*",
+    "/swapfile",
+    "/etc/fstab",
+    "/etc/hostname",
+    "/etc/resolv.conf",
+    "/boot/grub/grub.cfg",
+    "/boot/grub/x86_64-efi/core.efi",
+];
+
+/// Two rules the scripts did not have, shown in the list so the user can take them out: the
+/// ISOs left in the home by earlier builds, and the settings of the builder itself.
+const BUILDER_EXCLUDES: [&str; 2] = ["/home/*/*.iso", "/home/*/.config/soplos-iso-builder"];
+
+fn strings(list: &[&str]) -> Vec<String> {
+    list.iter().map(|s| s.to_string()).collect()
+}
+
+/// The version of the machine, from its os-release, as the first version offered.
+fn system_version() -> String {
+    let text = std::fs::read_to_string("/usr/lib/os-release").or_else(|_| std::fs::read_to_string("/etc/os-release")).unwrap_or_default();
+    text.lines()
+        .find_map(|l| l.strip_prefix("VERSION_ID="))
+        .map(|v| v.trim_matches('"').to_string())
+        .filter(|v| is_plain(v))
+        .unwrap_or_default()
+}
+
+/// The settings of the scripts of an edition.
+pub fn defaults(codename: &str) -> Option<OfficialConfig> {
+    let home = "/home/liveuser";
+    let (excludes, cleanup): (Vec<String>, Vec<String>) = match codename {
+        "boro" => {
+            let mut ex = strings(&[
+                "/.distro/*",
+                "/proc/*",
+                "/sys/*",
+                "/dev/*",
+                "/tmp/*",
+                "/run/*",
+                "/mnt/*",
+                "/media/*",
+                "/lost+found",
+                "/home/*/.cache/*",
+                "/home/*/.local/share/Trash/*",
+                "/home/*/.local/share/gvfs-metadata/*",
+                "/home/*/.local/share/recently-used.xbel",
+                "/home/*/.local/share/recently-used.xbel.bak",
+                "/home/*/.recently-used",
+                "/home/*/.recently-used.xbel",
+                "/home/*/.config/gtk-3.0/bookmarks",
+                "/home/*/.thumbnails/*",
+                "/home/*/.local/share/thumbnails/*",
+                "/home/*/.gvfs",
+                "/home/*/.dbus",
+                "/home/*/.Xauthority",
+                "/home/*/.ICEauthority",
+                "/home/*/.config/session/*",
+                "/home/*/.xsession-errors*",
+                "/home/*/.local/share/xorg/*",
+                "/home/*/.local/share/sddm/xorg-session.log",
+                "/home/*/.zsh_history",
+                "/home/*/.viminfo",
+                "/home/*/.lesshst",
+                "/home/*/.python_history",
+                "/root/.cache/*",
+                "/root/.bash_history",
+                "/var/lib/mlocate/mlocate.db",
+                "/var/lib/dkms/*",
+                "/var/log/*",
+                "/var/cache/*",
+                "/var/tmp/*",
+                "/var/lib/gdm3/seat0/*",
+                "/usr/share/doc/*",
+                "/usr/src/*",
+                "/usr/include/*",
+                "/etc/fstab",
+                "/etc/hostname",
+                "/etc/resolv.conf",
+                "/home/live-build",
+                "/home/iso",
+                "/home/*/.bash_history",
+                "/home/*/.local/share/flatpak/*",
+                "/var/lib/apt/lists/*",
+                "/swapfile",
+                "/boot/grub/grub.cfg",
+                "/boot/grub/x86_64-efi/core.efi",
+                "/boot/efi/*",
+            ]);
+            ex.extend(strings(&BUILDER_EXCLUDES));
+            // What the script of Boro removed from the home of the live user on the machine is
+            // removed from the copy: the ISO comes out the same and the machine is not touched.
+            let clean = vec![
+                format!("{home}/.mozilla"),
+                format!("{home}/.cache/clipboard-indicator"),
+                format!("{home}/.local/share/clipboard-indicator"),
+                format!("{home}/.local/share/gnome-shell/extensions/clipboard-indicator@tudmotu.com/history.json"),
+                format!("{home}/.local/share/gnome-shell/notifications"),
+                "/etc/skel/.local/share/gnome-shell/notifications".to_string(),
+            ];
+            (ex, clean)
+        }
+        "tyron" | "tyson" => {
+            let mut ex = strings(&SHARED_EXCLUDES);
+            if codename == "tyson" {
+                ex.extend(strings(&["/var/lib/tpm2-tss/*", "/var/lib/systemd/coredump/*"]));
+            }
+            ex.extend(strings(&["/home/*/.mozilla", "/home/*/.cache", "/home/*/Plantillas", "/home/*/.local/share/Trash"]));
+            ex.extend(strings(&SHARED_TAIL));
+            ex.push("/boot/efi/*".to_string());
+            ex.extend(strings(&BUILDER_EXCLUDES));
+            let clean = if codename == "tyron" {
+                vec![
+                    format!("{home}/.local/share/recently-used.xbel"),
+                    format!("{home}/.local/share/xfce4/clipman"),
+                    "/var/log/*".into(),
+                    "/var/cache/apt/archives/*.deb".into(),
+                    "/var/tmp/*".into(),
+                    "/tmp/*".into(),
+                ]
+            } else {
+                vec![
+                    format!("{home}/.local/share/RecentDocuments"),
+                    format!("{home}/.local/share/recently-used.xbel"),
+                    format!("{home}/.local/share/user-places.xbel.bak"),
+                    format!("{home}/.local/share/kate"),
+                    format!("{home}/.config/katerc"),
+                    format!("{home}/.config/katemetainfos"),
+                    format!("{home}/.local/share/kactivitymanagerd"),
+                    format!("{home}/.local/share/klipper"),
+                    format!("{home}/.cache"),
+                    format!("{home}/.local/share/Trash"),
+                    format!("{home}/.bash_history"),
+                    format!("{home}/.local/share/fish/fish_history"),
+                ]
+            };
+            (ex, clean)
+        }
+        _ => return None,
+    };
+    let boro = codename == "boro";
+    // The lists of files of Tyron and Tyson are the ones of their data files, taken from the
+    // skels of their machines.
+    let skel = crate::edition::load(codename).map(|e| e.desktop.skel).unwrap_or_default();
+    Some(OfficialConfig {
+        files_to_skel: !boro,
+        skel_user: "liveuser".into(),
+        skel_files: skel.sync.clone(),
+        skel_links: skel.links.iter().map(|l| format!("{} -> {}", l.path, l.target)).collect(),
+        skel_clean: !boro,
+        codename: codename.to_string(),
+        version: system_version(),
+        iso_name: format!("soplos-linux-{codename}-{{version}}.iso"),
+        volume_id: "soplos-linux-live".into(),
+        output_dir: home.into(),
+        owner: "liveuser".into(),
+        hostname: "soplos".into(),
+        live_user: "liveuser".into(),
+        dconf_to_skel: boro,
+        dconf_user: "liveuser".into(),
+        dconf_to_live_user: boro,
+        make_initrd: true,
+        excludes,
+        includes: strings(&["/boot/", "/boot/grub/"]),
+        cleanup,
+        check_gdm: boro,
+        remove_builder: true,
+        compression: "xz".into(),
+        release_date: String::new(),
+        identity: BTreeMap::new(),
+    })
+}
+
+fn is_plain(s: &str) -> bool {
+    !s.is_empty() && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
+}
+
+/// A path or a rule of rsync: no line breaks, no NUL, no `..`.
+fn is_safe_rule(s: &str) -> bool {
+    !s.trim().is_empty() && s.len() < 4096 && !s.contains(['\n', '\r', '\0']) && !s.split('/').any(|p| p == "..")
+}
+
+const IDENTITY_MAX: usize = 64 * 1024;
+
+impl OfficialConfig {
+    /// The name of the ISO file, with the version in it.
+    pub fn iso_file(&self) -> String {
+        self.iso_name.replace("{version}", &self.version)
+    }
+
+    fn parse_link<'a>(&self, line: &'a str) -> Option<(&'a str, &'a str)> {
+        let (path, target) = line.split_once("->")?;
+        Some((path.trim(), target.trim()))
+    }
+
+    /// The settings of the desktop to /etc/skel, in the form the step takes them.
+    pub fn skel_sync(&self, codename_rules: bool) -> crate::edition::SkelSync {
+        let clean = if codename_rules && self.skel_clean {
+            crate::edition::load(&self.codename).map(|e| e.desktop.skel.clean).unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        crate::edition::SkelSync {
+            sync: self.skel_files.clone(),
+            links: self
+                .skel_links
+                .iter()
+                .filter_map(|l| self.parse_link(l))
+                .map(|(path, target)| crate::edition::SkelLink { path: path.into(), target: target.into() })
+                .collect(),
+            clean,
+        }
+    }
+
+    pub fn iso_path(&self) -> String {
+        format!("{}/{}", self.output_dir.trim_end_matches('/'), self.iso_file())
+    }
+
+    /// What the helper accepts. Everything here ends in a path or a command run as root.
+    pub fn check(&self) -> Result<(), String> {
+        if !OFFICIAL.contains(&self.codename.as_str()) {
+            return Err(format!("{} is not an official edition", self.codename));
+        }
+        if !is_plain(&self.version) {
+            return Err("the version is empty or has characters that are not allowed".into());
+        }
+        let file = self.iso_file();
+        if !is_plain(&file) || !file.ends_with(".iso") {
+            return Err("the name of the ISO must be a plain name ending in .iso".into());
+        }
+        if !is_plain(&self.volume_id) || self.volume_id.len() > 32 {
+            return Err("the volume name must be a plain name of 32 characters at most".into());
+        }
+        for (what, name) in [("owner", &self.owner), ("hostname", &self.hostname), ("live user", &self.live_user), ("user of dconf", &self.dconf_user)] {
+            if !is_plain(name) {
+                return Err(format!("the {what} has characters that are not allowed"));
+            }
+        }
+        if !self.output_dir.starts_with('/') || !is_safe_rule(&self.output_dir) || self.output_dir.contains(' ') {
+            return Err("the folder of the ISO must be an absolute path".into());
+        }
+        if !is_plain(&self.skel_user) && !(self.skel_user.is_empty() && !self.files_to_skel) {
+            return Err("the user of the settings of the desktop has characters that are not allowed".into());
+        }
+        for path in &self.skel_files {
+            if path.starts_with('/') || !is_safe_rule(path) {
+                return Err(format!("{path:?} must be a path inside the home"));
+            }
+        }
+        for link in &self.skel_links {
+            match self.parse_link(link) {
+                Some((path, target)) if !path.starts_with('/') && is_safe_rule(path) && target.starts_with('/') && is_safe_rule(target) => {}
+                _ => return Err(format!("{link:?} must be written as: path -> /target")),
+            }
+        }
+        if !self.release_date.is_empty() && !crate::helper::plan::is_date(&self.release_date) {
+            return Err("the date of the release must be written as 2027-01-15".into());
+        }
+        if !COMPRESSIONS.contains(&self.compression.as_str()) {
+            return Err(format!("unknown compression: {}", self.compression));
+        }
+        for rule in self.excludes.iter().chain(&self.includes) {
+            if !is_safe_rule(rule) {
+                return Err(format!("the rule of rsync {rule:?} is not allowed"));
+            }
+        }
+        for path in &self.cleanup {
+            let parts: Vec<&str> = path.split('/').filter(|p| !p.is_empty()).collect();
+            if !path.starts_with('/') || !is_safe_rule(path) || parts.is_empty() || parts.iter().all(|p| *p == "*") {
+                return Err(format!("{path:?} cannot be removed from the copy"));
+            }
+        }
+        for (path, text) in &self.identity {
+            if !crate::edition::IDENTITY_PATHS.contains(&path.as_str()) {
+                return Err(format!("{path} is not a file of identity"));
+            }
+            if text.len() > IDENTITY_MAX || text.contains('\0') {
+                return Err(format!("the text of {path} is too long or has a character that is not allowed"));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// A file of identity of the machine with the version of the ISO in it: `VERSION_ID` of
+/// os-release, `DISTRIB_RELEASE` of lsb-release and the release of the metainfo (its list of
+/// releases becomes the one of this build). The rest of each file stays as it is.
+pub fn with_version(path: &str, text: &str, version: &str, date: &str) -> Result<String, String> {
+    let replace = |key: &str, value: String| -> String {
+        let mut out: Vec<String> = text.lines().map(|l| if l.starts_with(key) { value.clone() } else { l.to_string() }).collect();
+        if text.ends_with('\n') {
+            out.push(String::new());
+        }
+        out.join("\n")
+    };
+    Ok(match path {
+        "/usr/lib/os-release" => replace("VERSION_ID=", format!("VERSION_ID=\"{version}\"")),
+        "/etc/lsb-release" => replace("DISTRIB_RELEASE=", format!("DISTRIB_RELEASE={version}")),
+        p if p == crate::edition::IDENTITY_PATHS[4] => crate::edition::metainfo_with_release(Some(text), version, date)?,
+        _ => text.to_string(),
+    })
+}
+
+/// Where the settings of the user are kept.
+fn config_dir() -> Option<PathBuf> {
+    crate::edition::user_dir().and_then(|d| d.parent().map(|p| p.join("official")))
+}
+
+/// The settings of an edition: the user's, or the ones of the scripts until there are.
+pub fn load(codename: &str) -> Option<OfficialConfig> {
+    let saved = config_dir()
+        .and_then(|dir| std::fs::read_to_string(dir.join(format!("{codename}.json"))).ok())
+        .and_then(|text| serde_json::from_str::<OfficialConfig>(&text).ok())
+        .filter(|c| c.codename == codename);
+    saved.map(forget_unchanged_identity).or_else(|| defaults(codename))
+}
+
+/// A file of identity kept as the user's but with the same text the machine has (it was only
+/// opened, or saved before the version followed by itself) is not the user's: without it, the
+/// file takes the version of the ISO again.
+fn forget_unchanged_identity(mut config: OfficialConfig) -> OfficialConfig {
+    let date = if config.release_date.is_empty() { crate::live_tree::today_utc() } else { config.release_date.clone() };
+    let version = config.version.clone();
+    config.identity.retain(|path, text| match std::fs::read_to_string(path) {
+        Ok(machine) => {
+            let versioned = with_version(path, &machine, &version, &date).unwrap_or_else(|_| machine.clone());
+            text.trim_end() != machine.trim_end() && text.trim_end() != versioned.trim_end()
+        }
+        Err(_) => true,
+    });
+    config
+}
+
+fn save(config: &OfficialConfig) -> Result<(), String> {
+    config.check()?;
+    let dir = config_dir().ok_or("there is no folder of settings")?;
+    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let text = serde_json::to_string_pretty(config).map_err(|e| e.to_string())?;
+    let path = dir.join(format!("{}.json", config.codename));
+    std::fs::write(&path, text).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+// --- Commands of the window -------------------------------------------------------------
+
+#[tauri::command]
+pub fn official_config(codename: String) -> Result<OfficialConfig, String> {
+    load(&codename).ok_or_else(|| format!("{codename} is not an official edition"))
+}
+
+#[tauri::command]
+pub fn save_official_config(config: OfficialConfig) -> Result<(), String> {
+    save(&config)
+}
+
+/// Back to the settings of the scripts: the file of the user is removed.
+#[tauri::command]
+pub fn reset_official_config(codename: String) -> Result<OfficialConfig, String> {
+    let defaults = defaults(&codename).ok_or_else(|| format!("{codename} is not an official edition"))?;
+    if let Some(dir) = config_dir() {
+        let path = dir.join(format!("{codename}.json"));
+        if path.exists() {
+            std::fs::remove_file(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        }
+    }
+    Ok(defaults)
+}
+
+#[derive(Serialize)]
+pub struct SystemFile {
+    path: String,
+    /// None when the machine does not have it.
+    text: Option<String>,
+}
+
+/// The files of identity of this machine as the ISO will carry them unless the user writes
+/// them: with the version (and the date) of the ISO.
+#[tauri::command]
+pub fn official_identity(version: String, release_date: String) -> Vec<SystemFile> {
+    let date = if crate::helper::plan::is_date(&release_date) { release_date } else { crate::live_tree::today_utc() };
+    crate::edition::IDENTITY_PATHS
+        .iter()
+        .map(|path| {
+            let text = std::fs::read_to_string(path).ok().map(|t| if is_plain(&version) { with_version(path, &t, &version, &date).unwrap_or(t) } else { t });
+            SystemFile { path: path.to_string(), text }
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_defaults_are_the_ones_of_the_scripts() {
+        for codename in OFFICIAL {
+            let mut c = defaults(codename).unwrap();
+            c.version = "2027.01".into();
+            assert!(c.check().is_ok(), "{codename}: {:?}", c.check());
+            assert_eq!(c.iso_path(), format!("/home/liveuser/soplos-linux-{codename}-2027.01.iso"));
+            assert!(c.identity.is_empty(), "nothing of the identity is written unless the user writes it");
+            assert_eq!(c.includes, ["/boot/", "/boot/grub/"]);
+        }
+        let boro = defaults("boro").unwrap();
+        assert!(boro.dconf_to_skel && boro.dconf_to_live_user && boro.check_gdm);
+        assert!(!boro.files_to_skel);
+        let tyron = defaults("tyron").unwrap();
+        assert!(!tyron.dconf_to_skel && !tyron.dconf_to_live_user && !tyron.check_gdm);
+        assert!(tyron.files_to_skel && tyron.skel_clean && tyron.skel_files.len() > 30 && tyron.skel_links.len() == 6);
+        let sync = tyron.skel_sync(true);
+        assert_eq!(sync.links[0].target, "/usr/share/themes/Orchis-Orange");
+        assert!(!sync.clean.is_empty());
+        assert!(tyron.excludes.contains(&"/home/*/Plantillas".to_string()));
+        assert!(defaults("tyson").unwrap().excludes.contains(&"/var/lib/tpm2-tss/*".to_string()));
+        assert!(defaults("sway").is_none());
+    }
+
+    /// Every rule of the scripts of `iso_scripts` is in the defaults, and the only ones added
+    /// are the two of the builder.
+    #[test]
+    fn the_excludes_match_the_scripts_when_they_are_there() {
+        for (codename, script) in [
+            ("boro", "../../Boro/boro_beta_1_packages/iso_scripts/iso"),
+            ("tyron", "../../Tyron/tyron_beta_1_packages/iso_scripts/iso"),
+            ("tyson", "../../Tyson/tyson_beta_1_packages/iso_scripts/iso"),
+        ] {
+            let Ok(text) = std::fs::read_to_string(script) else { continue };
+            let from_script: Vec<String> = text
+                .lines()
+                .filter_map(|l| l.trim().strip_prefix("--exclude=\""))
+                .map(|l| l.split('"').next().unwrap_or("").to_string())
+                .collect();
+            let mut mine = defaults(codename).unwrap().excludes;
+            mine.retain(|r| !BUILDER_EXCLUDES.contains(&r.as_str()));
+            let (mut a, mut b) = (from_script.clone(), mine.clone());
+            a.sort();
+            b.sort();
+            assert_eq!(a, b, "{codename}");
+        }
+    }
+
+    #[test]
+    fn the_version_goes_in_the_identity_and_the_rest_stays() {
+        let os = "PRETTY_NAME=\"Soplos Linux Tyron\"\nVERSION=\"Tyron\"\nVERSION_ID=\"2026.12\"\nID=soplos\n";
+        let out = with_version("/usr/lib/os-release", os, "2027.01", "2027-01-01").unwrap();
+        assert_eq!(out, "PRETTY_NAME=\"Soplos Linux Tyron\"\nVERSION=\"Tyron\"\nVERSION_ID=\"2027.01\"\nID=soplos\n");
+        let lsb = "DISTRIB_ID=soplos\nDISTRIB_RELEASE=2026.12\nDISTRIB_CODENAME=tyron\n";
+        assert_eq!(with_version("/etc/lsb-release", lsb, "2027.01", "2027-01-01").unwrap(), "DISTRIB_ID=soplos\nDISTRIB_RELEASE=2027.01\nDISTRIB_CODENAME=tyron\n");
+        assert_eq!(with_version("/etc/issue", "Soplos Linux Tyron\n", "2027.01", "2027-01-01").unwrap(), "Soplos Linux Tyron\n");
+        let meta = "<component>\n  <releases>\n    <release version=\"2026.12\" date=\"2026-12-01\"/>\n  </releases>\n</component>\n";
+        let out = with_version(crate::edition::IDENTITY_PATHS[4], meta, "2027.01", "2027-01-01").unwrap();
+        assert!(out.contains("<release version=\"2027.01\" date=\"2027-01-01\"/>") && !out.contains("2026.12"), "{out}");
+    }
+
+    #[test]
+    fn what_ends_in_a_command_is_checked() {
+        let good = || {
+            let mut c = defaults("tyron").unwrap();
+            c.version = "2027.01".into();
+            c
+        };
+        for bad in [
+            |c: &mut OfficialConfig| c.codename = "sway".into(),
+            |c: &mut OfficialConfig| c.version = "2027 01".into(),
+            |c: &mut OfficialConfig| c.version = String::new(),
+            |c: &mut OfficialConfig| c.iso_name = "../x-{version}.iso".into(),
+            |c: &mut OfficialConfig| c.iso_name = "x-{version}.img".into(),
+            |c: &mut OfficialConfig| c.volume_id = "a b".into(),
+            |c: &mut OfficialConfig| c.owner = "x;rm".into(),
+            |c: &mut OfficialConfig| c.output_dir = "home/liveuser".into(),
+            |c: &mut OfficialConfig| c.output_dir = "/home/../etc".into(),
+            |c: &mut OfficialConfig| c.compression = "rar".into(),
+            |c: &mut OfficialConfig| c.release_date = "2027/01/01".into(),
+            |c: &mut OfficialConfig| c.excludes.push("/a\n--b".into()),
+            |c: &mut OfficialConfig| c.cleanup.push("/".into()),
+            |c: &mut OfficialConfig| c.cleanup.push("/*".into()),
+            |c: &mut OfficialConfig| c.cleanup.push("relative".into()),
+            |c: &mut OfficialConfig| c.cleanup.push("/home/../etc".into()),
+            |c: &mut OfficialConfig| {
+                c.identity.insert("/etc/passwd".into(), "x".into());
+            },
+            |c: &mut OfficialConfig| c.skel_files.push("/etc/passwd".into()),
+            |c: &mut OfficialConfig| c.skel_files.push("../x".into()),
+            |c: &mut OfficialConfig| c.skel_links.push(".themes/x".into()),
+            |c: &mut OfficialConfig| c.skel_links.push(".themes/x -> relative".into()),
+        ] {
+            let mut c = good();
+            bad(&mut c);
+            assert!(c.check().is_err(), "{c:?}");
+        }
+        let mut c = good();
+        c.identity.insert("/etc/issue".into(), "Soplos Linux Tyron 2027.01\n".into());
+        c.excludes.push("/home/*/Vídeos".into());
+        assert!(c.check().is_ok());
+    }
+}

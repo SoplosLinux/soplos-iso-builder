@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.soplos.isobuilder</id>
+  <pkgname>soplos-iso-builder</pkgname>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <project_group>org.soplos</project_group>
+
+  <name>Soplos ISO Builder</name>
+
+  <summary>Build a live ISO of Soplos Linux</summary>
+  <summary xml:lang="es">Crea una ISO live de Soplos Linux</summary>
+  <summary xml:lang="fr">Créer une ISO live de Soplos Linux</summary>
+  <summary xml:lang="pt">Criar uma ISO live do Soplos Linux</summary>
+  <summary xml:lang="de">Eine Live-ISO von Soplos Linux erstellen</summary>
+  <summary xml:lang="it">Crea un’ISO live di Soplos Linux</summary>
+  <summary xml:lang="ro">Creează un ISO live de Soplos Linux</summary>
+  <summary xml:lang="ru">Сборка live-образа ISO Soplos Linux</summary>
+
+  <description>
+    <p>Soplos ISO Builder turns a Soplos Linux installed in a virtual machine into a live ISO, step by step: it checks the system, makes the initrd of the live session, copies and cleans the system, and builds the squashfs and the ISO.</p>
+    <p xml:lang="es">Soplos ISO Builder convierte un Soplos Linux instalado en una máquina virtual en una ISO live, paso a paso: comprueba el sistema, genera el initrd de la sesión live, copia y limpia el sistema y construye el squashfs y la ISO.</p>
+    <p xml:lang="fr">Soplos ISO Builder transforme un Soplos Linux installé dans une machine virtuelle en une ISO live, étape par étape : il vérifie le système, crée l’initrd de la session live, copie et nettoie le système, puis construit le squashfs et l’ISO.</p>
+    <p xml:lang="pt">O Soplos ISO Builder transforma um Soplos Linux instalado numa máquina virtual numa ISO live, passo a passo: verifica o sistema, cria o initrd da sessão live, copia e limpa o sistema e constrói o squashfs e a ISO.</p>
+    <p xml:lang="de">Soplos ISO Builder macht aus einem in einer virtuellen Maschine installierten Soplos Linux Schritt für Schritt eine Live-ISO: Es prüft das System, erzeugt die Initrd der Live-Sitzung, kopiert und bereinigt das System und baut das Squashfs und die ISO.</p>
+    <p xml:lang="it">Soplos ISO Builder trasforma un Soplos Linux installato in una macchina virtuale in un’ISO live, passo dopo passo: controlla il sistema, crea l’initrd della sessione live, copia e pulisce il sistema e costruisce lo squashfs e l’ISO.</p>
+    <p xml:lang="ro">Soplos ISO Builder transformă un Soplos Linux instalat într-o mașină virtuală într-un ISO live, pas cu pas: verifică sistemul, creează initrd-ul sesiunii live, copiază și curăță sistemul și construiește squashfs-ul și ISO-ul.</p>
+    <p xml:lang="ru">Soplos ISO Builder шаг за шагом превращает Soplos Linux, установленный в виртуальной машине, в live-образ ISO: проверяет систему, создаёт initrd live-сеанса, копирует и очищает систему, собирает squashfs и ISO.</p>
+    <ul>
+      <li>Checks the system and offers to fix what is missing, after a confirmation and with the commands in view</li>
+      <li xml:lang="es">Comprueba el sistema y ofrece arreglar lo que falta, tras una confirmación y con las órdenes a la vista</li>
+      <li xml:lang="fr">Vérifie le système et propose de corriger ce qui manque, après confirmation et avec les commandes affichées</li>
+      <li xml:lang="pt">Verifica o sistema e propõe corrigir o que falta, após confirmação e com os comandos à vista</li>
+      <li xml:lang="de">Prüft das System und bietet an, Fehlendes nach Bestätigung zu beheben, mit sichtbaren Befehlen</li>
+      <li xml:lang="it">Controlla il sistema e propone di correggere ciò che manca, dopo una conferma e con i comandi in vista</li>
+      <li xml:lang="ro">Verifică sistemul și propune să repare ce lipsește, după o confirmare și cu comenzile la vedere</li>
+      <li xml:lang="ru">Проверяет систему и предлагает исправить недостающее после подтверждения, показывая команды</li>
+      <li>Editions Boro, Tyron and Tyson built in, and new editions made from a form</li>
+      <li xml:lang="es">Ediciones Boro, Tyron y Tyson incluidas, y ediciones nuevas creadas desde un formulario</li>
+      <li xml:lang="fr">Éditions Boro, Tyron et Tyson intégrées, et nouvelles éditions créées à partir d’un formulaire</li>
+      <li xml:lang="pt">Edições Boro, Tyron e Tyson incluídas, e novas edições criadas a partir de um formulário</li>
+      <li xml:lang="de">Die Editionen Boro, Tyron und Tyson sind enthalten, neue Editionen entstehen über ein Formular</li>
+      <li xml:lang="it">Edizioni Boro, Tyron e Tyson incluse, e nuove edizioni create da un modulo</li>
+      <li xml:lang="ro">Edițiile Boro, Tyron și Tyson incluse și ediții noi create dintr-un formular</li>
+      <li xml:lang="ru">Встроенные редакции Boro, Tyron и Tyson и создание новых редакций через форму</li>
+      <li>Interface in eight languages, with light and dark theme</li>
+      <li xml:lang="es">Interfaz en ocho idiomas, con tema claro y oscuro</li>
+      <li xml:lang="fr">Interface en huit langues, avec thème clair et sombre</li>
+      <li xml:lang="pt">Interface em oito idiomas, com tema claro e escuro</li>
+      <li xml:lang="de">Oberfläche in acht Sprachen, mit hellem und dunklem Design</li>
+      <li xml:lang="it">Interfaccia in otto lingue, con tema chiaro e scuro</li>
+      <li xml:lang="ro">Interfață în opt limbi, cu temă luminoasă și întunecată</li>
+      <li xml:lang="ru">Интерфейс на восьми языках, светлая и тёмная темы</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">soplos-iso-builder.desktop</launchable>
+  <url type="homepage">https://soplos.org</url>
+  <url type="bugtracker">https://github.com/SoplosLinux/soplos-iso-builder/issues</url>
+  <developer id="org.soplos">
+    <name>Sergi Perich</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>System</category>
+  </categories>
+  <provides>
+    <binary>soplos-iso-builder</binary>
+  </provides>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>The cover: what the builder needs and the way to create an edition</caption>
+      <caption xml:lang="es">La portada: lo que necesita el programa y el acceso para crear una edición</caption>
+      <caption xml:lang="fr">La page d’accueil : ce qu’il faut au programme et l’accès à la création d’une édition</caption>
+      <caption xml:lang="pt">A capa: o que o programa precisa e o acesso para criar uma edição</caption>
+      <caption xml:lang="de">Die Startseite: was das Programm braucht und der Weg zur eigenen Edition</caption>
+      <caption xml:lang="it">La copertina: cosa serve al programma e l’accesso per creare un’edizione</caption>
+      <caption xml:lang="ro">Pagina de întâmpinare: de ce are nevoie programul și accesul la crearea unei ediții</caption>
+      <caption xml:lang="ru">Стартовая страница: что нужно программе и переход к созданию редакции</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot01.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The editions, with the data and identity files of the chosen one</caption>
+      <caption xml:lang="es">Las ediciones, con los datos y los ficheros de identidad de la elegida</caption>
+      <caption xml:lang="fr">Les éditions, avec les données et les fichiers d’identité de celle choisie</caption>
+      <caption xml:lang="pt">As edições, com os dados e os ficheiros de identidade da escolhida</caption>
+      <caption xml:lang="de">Die Editionen mit den Daten und Identitätsdateien der gewählten</caption>
+      <caption xml:lang="it">Le edizioni, con i dati e i file di identità di quella scelta</caption>
+      <caption xml:lang="ro">Edițiile, cu datele și fișierele de identitate ale celei alese</caption>
+      <caption xml:lang="ru">Редакции с данными и файлами идентификации выбранной</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot02.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The details of an edition</caption>
+      <caption xml:lang="es">Los detalles de una edición</caption>
+      <caption xml:lang="fr">Les détails d’une édition</caption>
+      <caption xml:lang="pt">Os detalhes de uma edição</caption>
+      <caption xml:lang="de">Die Einzelheiten einer Edition</caption>
+      <caption xml:lang="it">I dettagli di un’edizione</caption>
+      <caption xml:lang="ro">Detaliile unei ediții</caption>
+      <caption xml:lang="ru">Подробности редакции</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot03.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Preparing the system: what has to be solved before building</caption>
+      <caption xml:lang="es">Preparar el sistema: lo que hay que resolver antes de construir</caption>
+      <caption xml:lang="fr">Préparer le système : ce qu’il faut régler avant de construire</caption>
+      <caption xml:lang="pt">Preparar o sistema: o que é preciso resolver antes de construir</caption>
+      <caption xml:lang="de">Das System vorbereiten: was vor dem Bauen zu lösen ist</caption>
+      <caption xml:lang="it">Preparare il sistema: cosa risolvere prima di creare</caption>
+      <caption xml:lang="ro">Pregătirea sistemului: ce trebuie rezolvat înainte de construire</caption>
+      <caption xml:lang="ru">Подготовка системы: что нужно исправить перед сборкой</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot04.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>All the checks of the system</caption>
+      <caption xml:lang="es">Todas las comprobaciones del sistema</caption>
+      <caption xml:lang="fr">Toutes les vérifications du système</caption>
+      <caption xml:lang="pt">Todas as verificações do sistema</caption>
+      <caption xml:lang="de">Alle Prüfungen des Systems</caption>
+      <caption xml:lang="it">Tutti i controlli del sistema</caption>
+      <caption xml:lang="ro">Toate verificările sistemului</caption>
+      <caption xml:lang="ru">Все проверки системы</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot05.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Building the ISO: version, release date and stages</caption>
+      <caption xml:lang="es">Construir la ISO: versión, fecha de publicación y etapas</caption>
+      <caption xml:lang="fr">Construire l’ISO : version, date de publication et étapes</caption>
+      <caption xml:lang="pt">Construir a ISO: versão, data de lançamento e etapas</caption>
+      <caption xml:lang="de">Die ISO bauen: Version, Veröffentlichungsdatum und Schritte</caption>
+      <caption xml:lang="it">Creare l’ISO: versione, data di rilascio e fasi</caption>
+      <caption xml:lang="ro">Construirea ISO-ului: versiunea, data lansării și etapele</caption>
+      <caption xml:lang="ru">Сборка ISO: версия, дата выпуска и этапы</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot06.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The identity files and the metainfo that the ISO will carry</caption>
+      <caption xml:lang="es">Los ficheros de identidad y el metainfo que llevará la ISO</caption>
+      <caption xml:lang="fr">Les fichiers d’identité et les métadonnées que contiendra l’ISO</caption>
+      <caption xml:lang="pt">Os ficheiros de identidade e o metainfo que a ISO terá</caption>
+      <caption xml:lang="de">Die Identitätsdateien und die Metainfo, die die ISO enthalten wird</caption>
+      <caption xml:lang="it">I file di identità e il metainfo che avrà l’ISO</caption>
+      <caption xml:lang="ro">Fișierele de identitate și metainfo-ul pe care le va avea ISO-ul</caption>
+      <caption xml:lang="ru">Файлы идентификации и метаданные, которые получит ISO</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot07.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The history of the ISOs built</caption>
+      <caption xml:lang="es">El historial de las ISOs construidas</caption>
+      <caption xml:lang="fr">L’historique des ISO construites</caption>
+      <caption xml:lang="pt">O histórico das ISOs construídas</caption>
+      <caption xml:lang="de">Der Verlauf der gebauten ISOs</caption>
+      <caption xml:lang="it">La cronologia delle ISO create</caption>
+      <caption xml:lang="ro">Istoricul ISO-urilor construite</caption>
+      <caption xml:lang="ru">История собранных ISO</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-iso-builder/main/src-tauri/resources/screenshots/screenshot08.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="3.0.0-1" date="2026-12-10">
+      <description>
+        <p>Information of the program for software centers and soplos.org.</p>
+        <p xml:lang="es">Información del programa para las tiendas de software y soplos.org.</p>
+        <p xml:lang="fr">Informations du programme pour les logithèques et soplos.org.</p>
+        <p xml:lang="pt">Informação do programa para as lojas de software e o soplos.org.</p>
+        <p xml:lang="de">Programminformationen für Softwarecenter und soplos.org.</p>
+        <p xml:lang="it">Informazioni sul programma per i software center e soplos.org.</p>
+        <p xml:lang="ro">Informații despre program pentru centrele de software și soplos.org.</p>
+        <p xml:lang="ru">Сведения о программе для центров приложений и soplos.org.</p>
+        <ul>
+          <li>Added: AppStream metainfo, with the notes of every version in eight languages.</li>
+          <li xml:lang="es">Añadido: metainfo de AppStream, con las notas de cada versión en ocho idiomas.</li>
+          <li xml:lang="fr">Ajouté : métadonnées AppStream, avec les notes de chaque version en huit langues.</li>
+          <li xml:lang="pt">Adicionado: metainfo AppStream, com as notas de cada versão em oito idiomas.</li>
+          <li xml:lang="de">Neu: AppStream-Metainfo mit den Hinweisen zu jeder Version in acht Sprachen.</li>
+          <li xml:lang="it">Aggiunto: metainfo AppStream, con le note di ogni versione in otto lingue.</li>
+          <li xml:lang="ro">Adăugat: metainfo AppStream, cu notele fiecărei versiuni în opt limbi.</li>
+          <li xml:lang="ru">Добавлено: метаданные AppStream с описанием каждой версии на восьми языках.</li>
+          <li>Added: screenshots of the program.</li>
+          <li xml:lang="es">Añadido: capturas del programa.</li>
+          <li xml:lang="fr">Ajouté : captures d’écran du programme.</li>
+          <li xml:lang="pt">Adicionado: capturas de ecrã do programa.</li>
+          <li xml:lang="de">Neu: Bildschirmfotos des Programms.</li>
+          <li xml:lang="it">Aggiunto: schermate del programma.</li>
+          <li xml:lang="ro">Adăugat: capturi de ecran ale programului.</li>
+          <li xml:lang="ru">Добавлено: снимки экрана программы.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0" date="2026-12-09">
+      <description>
+        <p>First stable release: the program is no longer in alpha.</p>
+        <p xml:lang="es">Primera versión estable: el programa deja de estar en alpha.</p>
+        <p xml:lang="fr">Première version stable : le programme n’est plus en alpha.</p>
+        <p xml:lang="pt">Primeira versão estável: o programa deixa de estar em alpha.</p>
+        <p xml:lang="de">Erste stabile Version: Das Programm ist nicht mehr im Alpha-Stadium.</p>
+        <p xml:lang="it">Prima versione stabile: il programma non è più in alpha.</p>
+        <p xml:lang="ro">Prima versiune stabilă: programul nu mai este în stadiul alpha.</p>
+        <p xml:lang="ru">Первый стабильный выпуск: программа вышла из стадии альфа.</p>
+        <ul>
+          <li>Fixed: in virtual machines, with WebKitGTK 2.54 the window no longer shows only the parts that changed, in pieces and flickering.</li>
+          <li xml:lang="es">Corregido: en máquinas virtuales, con WebKitGTK 2.54 la ventana ya no muestra solo las partes que cambiaban, a trozos y parpadeando.</li>
+          <li xml:lang="fr">Corrigé : dans les machines virtuelles, avec WebKitGTK 2.54, la fenêtre n’affiche plus seulement les parties modifiées, par morceaux et en clignotant.</li>
+          <li xml:lang="pt">Corrigido: em máquinas virtuais, com o WebKitGTK 2.54 a janela já não mostra apenas as partes alteradas, aos pedaços e a piscar.</li>
+          <li xml:lang="de">Behoben: In virtuellen Maschinen zeigt das Fenster mit WebKitGTK 2.54 nicht mehr nur die geänderten Teile, stückweise und flackernd.</li>
+          <li xml:lang="it">Risolto: nelle macchine virtuali, con WebKitGTK 2.54 la finestra non mostra più solo le parti modificate, a pezzi e con sfarfallio.</li>
+          <li xml:lang="ro">Corectat: în mașinile virtuale, cu WebKitGTK 2.54 fereastra nu mai afișează doar părțile modificate, pe bucăți și pâlpâind.</li>
+          <li xml:lang="ru">Исправлено: в виртуальных машинах с WebKitGTK 2.54 окно больше не показывает только изменившиеся части, фрагментами и с мерцанием.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0-3-alpha" date="2026-12-06">
+      <description>
+        <p>A section of their own for the official ISOs, and the password asked only once.</p>
+        <p xml:lang="es">Una sección propia para las ISOs oficiales, y la contraseña pedida una sola vez.</p>
+        <p xml:lang="fr">Une section à part pour les ISO officielles, et le mot de passe demandé une seule fois.</p>
+        <p xml:lang="pt">Uma secção própria para as ISOs oficiais, e a palavra-passe pedida uma só vez.</p>
+        <p xml:lang="de">Ein eigener Bereich für die offiziellen ISOs, und das Passwort wird nur einmal abgefragt.</p>
+        <p xml:lang="it">Una sezione dedicata alle ISO ufficiali, e la password richiesta una sola volta.</p>
+        <p xml:lang="ro">O secțiune proprie pentru ISO-urile oficiale, iar parola este cerută o singură dată.</p>
+        <p xml:lang="ru">Отдельный раздел для официальных ISO, а пароль запрашивается только один раз.</p>
+        <ul>
+          <li>Added: a polkit policy, so that when the build needs pkexec the password is asked once and kept for a few minutes. The package depends on pkexec.</li>
+          <li xml:lang="es">Añadido: una política de polkit, para que cuando la construcción necesite pkexec la contraseña se pida una vez y se recuerde unos minutos. El paquete depende de pkexec.</li>
+          <li xml:lang="fr">Ajouté : une politique polkit, pour que, lorsque la construction a besoin de pkexec, le mot de passe soit demandé une fois et conservé quelques minutes. Le paquet dépend de pkexec.</li>
+          <li xml:lang="pt">Adicionado: uma política do polkit, para que, quando a construção precisa do pkexec, a palavra-passe seja pedida uma vez e guardada durante alguns minutos. O pacote depende do pkexec.</li>
+          <li xml:lang="de">Neu: eine Polkit-Richtlinie, damit beim Bauen mit pkexec das Passwort nur einmal abgefragt und einige Minuten behalten wird. Das Paket hängt von pkexec ab.</li>
+          <li xml:lang="it">Aggiunto: una policy di polkit, così quando la creazione richiede pkexec la password viene chiesta una volta e mantenuta per alcuni minuti. Il pacchetto dipende da pkexec.</li>
+          <li xml:lang="ro">Adăugat: o politică polkit, astfel încât atunci când construirea are nevoie de pkexec parola este cerută o dată și păstrată câteva minute. Pachetul depinde de pkexec.</li>
+          <li xml:lang="ru">Добавлено: политика polkit — когда для сборки нужен pkexec, пароль запрашивается один раз и запоминается на несколько минут. Пакет зависит от pkexec.</li>
+          <li>Changed: the official ISOs (Boro, Tyron and Tyson) have their own section, "My ISOs", for the developer of Soplos. They are built from the machine as it is, without modifying /home/iso.</li>
+          <li xml:lang="es">Cambiado: las ISOs oficiales (Boro, Tyron y Tyson) tienen su propia sección, «Mis ISOs», para el desarrollador de Soplos. Se construyen con la máquina tal como está, sin modificar /home/iso.</li>
+          <li xml:lang="fr">Modifié : les ISO officielles (Boro, Tyron et Tyson) ont leur propre section, « Mes ISO », destinée au développeur de Soplos. Elles sont construites à partir de la machine telle qu’elle est, sans modifier /home/iso.</li>
+          <li xml:lang="pt">Alterado: as ISOs oficiais (Boro, Tyron e Tyson) têm a sua própria secção, «As minhas ISOs», para o programador do Soplos. São construídas com a máquina tal como está, sem modificar /home/iso.</li>
+          <li xml:lang="de">Geändert: Die offiziellen ISOs (Boro, Tyron und Tyson) haben einen eigenen Bereich, „Meine ISOs“, für den Entwickler von Soplos. Sie werden aus der Maschine so gebaut, wie sie ist, ohne /home/iso zu verändern.</li>
+          <li xml:lang="it">Modificato: le ISO ufficiali (Boro, Tyron e Tyson) hanno una sezione propria, «Le mie ISO», per lo sviluppatore di Soplos. Vengono create dalla macchina così com’è, senza modificare /home/iso.</li>
+          <li xml:lang="ro">Modificat: ISO-urile oficiale (Boro, Tyron și Tyson) au propria secțiune, „ISO-urile mele”, pentru dezvoltatorul Soplos. Sunt construite din mașină așa cum este, fără a modifica /home/iso.</li>
+          <li xml:lang="ru">Изменено: у официальных ISO (Boro, Tyron и Tyson) появился отдельный раздел «Мои ISO» для разработчика Soplos. Они собираются из машины как есть, без изменения /home/iso.</li>
+          <li>Changed: everything the build of an official ISO does is on one page and can be changed, saved per edition and taken back to the original settings.</li>
+          <li xml:lang="es">Cambiado: todo lo que hace la construcción de una ISO oficial está en una página y se puede cambiar, se guarda por edición y se puede volver a los ajustes originales.</li>
+          <li xml:lang="fr">Modifié : tout ce que fait la construction d’une ISO officielle tient sur une page, peut être modifié, est enregistré par édition et peut revenir aux réglages d’origine.</li>
+          <li xml:lang="pt">Alterado: tudo o que a construção de uma ISO oficial faz está numa página e pode ser alterado, é guardado por edição e pode voltar às definições originais.</li>
+          <li xml:lang="de">Geändert: Alles, was beim Bau einer offiziellen ISO geschieht, steht auf einer Seite, lässt sich ändern, wird pro Edition gespeichert und kann zurückgesetzt werden.</li>
+          <li xml:lang="it">Modificato: tutto ciò che fa la creazione di un’ISO ufficiale è in una sola pagina, si può modificare, viene salvato per edizione e si può ripristinare.</li>
+          <li xml:lang="ro">Modificat: tot ce face construirea unui ISO oficial se află pe o singură pagină, poate fi schimbat, este salvat pe ediție și poate reveni la setările inițiale.</li>
+          <li xml:lang="ru">Изменено: все действия сборки официального ISO собраны на одной странице, их можно изменить; настройки сохраняются для каждой редакции и сбрасываются к исходным.</li>
+          <li>Fixed: the interface follows the language of the session.</li>
+          <li xml:lang="es">Corregido: la interfaz sigue el idioma de la sesión.</li>
+          <li xml:lang="fr">Corrigé : l’interface suit la langue de la session.</li>
+          <li xml:lang="pt">Corrigido: a interface segue o idioma da sessão.</li>
+          <li xml:lang="de">Behoben: Die Oberfläche folgt der Sprache der Sitzung.</li>
+          <li xml:lang="it">Risolto: l’interfaccia segue la lingua della sessione.</li>
+          <li xml:lang="ro">Corectat: interfața urmează limba sesiunii.</li>
+          <li xml:lang="ru">Исправлено: язык интерфейса соответствует языку сеанса.</li>
+          <li>Fixed: the version of the ISO is written by itself in its identity files and in the release of the distribution, and the rest of those files stays as the machine has it.</li>
+          <li xml:lang="es">Corregido: la versión de la ISO se escribe sola en sus ficheros de identidad y en la versión de la distribución, y el resto de esos ficheros queda como en la máquina.</li>
+          <li xml:lang="fr">Corrigé : la version de l’ISO s’inscrit d’elle-même dans ses fichiers d’identité et dans la version de la distribution, et le reste de ces fichiers reste comme sur la machine.</li>
+          <li xml:lang="pt">Corrigido: a versão da ISO é escrita automaticamente nos ficheiros de identidade e na versão da distribuição, e o resto desses ficheiros fica como na máquina.</li>
+          <li xml:lang="de">Behoben: Die Version der ISO wird selbstständig in ihre Identitätsdateien und in die Version der Distribution geschrieben; der Rest dieser Dateien bleibt wie auf der Maschine.</li>
+          <li xml:lang="it">Risolto: la versione dell’ISO viene scritta da sola nei file di identità e nella versione della distribuzione, e il resto di quei file resta come nella macchina.</li>
+          <li xml:lang="ro">Corectat: versiunea ISO-ului este scrisă automat în fișierele de identitate și în versiunea distribuției, iar restul acestor fișiere rămâne ca pe mașină.</li>
+          <li xml:lang="ru">Исправлено: версия ISO сама записывается в файлы идентификации и в версию дистрибутива, остальное содержимое этих файлов остаётся как на машине.</li>
+          <li>Fixed: dconf-cli is now only a recommendation of the package, since only Boro uses it.</li>
+          <li xml:lang="es">Corregido: dconf-cli pasa a ser solo una recomendación del paquete, porque solo lo usa Boro.</li>
+          <li xml:lang="fr">Corrigé : dconf-cli n’est plus qu’une recommandation du paquet, car seul Boro l’utilise.</li>
+          <li xml:lang="pt">Corrigido: o dconf-cli passa a ser apenas uma recomendação do pacote, porque só o Boro o usa.</li>
+          <li xml:lang="de">Behoben: dconf-cli ist nur noch eine Empfehlung des Pakets, da nur Boro es verwendet.</li>
+          <li xml:lang="it">Risolto: dconf-cli è ora solo un pacchetto raccomandato, perché lo usa soltanto Boro.</li>
+          <li xml:lang="ro">Corectat: dconf-cli este acum doar o recomandare a pachetului, deoarece îl folosește numai Boro.</li>
+          <li xml:lang="ru">Исправлено: dconf-cli теперь только рекомендуемый пакет, так как его использует лишь Boro.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0-2-alpha" date="2026-12-05">
+      <description>
+        <p>New style for the GRUB theme of the live ISO.</p>
+        <p xml:lang="es">Nuevo estilo del tema de GRUB de la ISO live.</p>
+        <p xml:lang="fr">Nouveau style pour le thème GRUB de l’ISO live.</p>
+        <p xml:lang="pt">Novo estilo do tema do GRUB da ISO live.</p>
+        <p xml:lang="de">Neuer Stil für das GRUB-Design der Live-ISO.</p>
+        <p xml:lang="it">Nuovo stile per il tema GRUB dell’ISO live.</p>
+        <p xml:lang="ro">Stil nou pentru tema GRUB a ISO-ului live.</p>
+        <p xml:lang="ru">Новое оформление темы GRUB для live-образа.</p>
+        <ul>
+          <li>Changed: the GRUB2 live theme and its templates take the Soplos v2 visual style, with the Noto Sans and DejaVu Sans Mono fonts.</li>
+          <li xml:lang="es">Cambiado: el tema live de GRUB2 y sus plantillas adoptan el estilo visual Soplos v2, con las fuentes Noto Sans y DejaVu Sans Mono.</li>
+          <li xml:lang="fr">Modifié : le thème live de GRUB2 et ses modèles adoptent le style visuel Soplos v2, avec les polices Noto Sans et DejaVu Sans Mono.</li>
+          <li xml:lang="pt">Alterado: o tema live do GRUB2 e os seus modelos adotam o estilo visual Soplos v2, com os tipos de letra Noto Sans e DejaVu Sans Mono.</li>
+          <li xml:lang="de">Geändert: Das GRUB2-Live-Design und seine Vorlagen übernehmen den visuellen Stil Soplos v2 mit den Schriften Noto Sans und DejaVu Sans Mono.</li>
+          <li xml:lang="it">Modificato: il tema live di GRUB2 e i suoi modelli adottano lo stile visivo Soplos v2, con i font Noto Sans e DejaVu Sans Mono.</li>
+          <li xml:lang="ro">Modificat: tema live GRUB2 și șabloanele ei preiau stilul vizual Soplos v2, cu fonturile Noto Sans și DejaVu Sans Mono.</li>
+          <li xml:lang="ru">Изменено: live-тема GRUB2 и её шаблоны переведены на визуальный стиль Soplos v2 со шрифтами Noto Sans и DejaVu Sans Mono.</li>
+          <li>Fixed: the theme files already in /home/iso, including custom ones, are no longer overwritten on every build.</li>
+          <li xml:lang="es">Corregido: los ficheros del tema que ya están en /home/iso, también los personalizados, ya no se sobrescriben en cada construcción.</li>
+          <li xml:lang="fr">Corrigé : les fichiers du thème déjà présents dans /home/iso, y compris les fichiers personnalisés, ne sont plus écrasés à chaque construction.</li>
+          <li xml:lang="pt">Corrigido: os ficheiros do tema que já estão em /home/iso, incluindo os personalizados, já não são substituídos em cada construção.</li>
+          <li xml:lang="de">Behoben: Bereits in /home/iso vorhandene Design-Dateien, auch angepasste, werden nicht mehr bei jedem Bau überschrieben.</li>
+          <li xml:lang="it">Risolto: i file del tema già presenti in /home/iso, anche quelli personalizzati, non vengono più sovrascritti a ogni creazione.</li>
+          <li xml:lang="ro">Corectat: fișierele temei aflate deja în /home/iso, inclusiv cele personalizate, nu mai sunt suprascrise la fiecare construire.</li>
+          <li xml:lang="ru">Исправлено: файлы темы, уже находящиеся в /home/iso, включая изменённые пользователем, больше не перезаписываются при каждой сборке.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0-1-alpha" date="2026-12-05">
+      <description>
+        <p>First version of the new Soplos ISO Builder, written in Tauri 2, Rust and Svelte, which replaces the shell scripts used until now.</p>
+        <p xml:lang="es">Primera versión del nuevo Soplos ISO Builder, escrito en Tauri 2, Rust y Svelte, que sustituye a los scripts usados hasta ahora.</p>
+        <p xml:lang="fr">Première version du nouveau Soplos ISO Builder, écrit avec Tauri 2, Rust et Svelte, qui remplace les scripts utilisés jusqu’ici.</p>
+        <p xml:lang="pt">Primeira versão do novo Soplos ISO Builder, escrito em Tauri 2, Rust e Svelte, que substitui os scripts usados até agora.</p>
+        <p xml:lang="de">Erste Version des neuen Soplos ISO Builder, geschrieben mit Tauri 2, Rust und Svelte, der die bisherigen Shell-Skripte ersetzt.</p>
+        <p xml:lang="it">Prima versione del nuovo Soplos ISO Builder, scritto in Tauri 2, Rust e Svelte, che sostituisce gli script usati finora.</p>
+        <p xml:lang="ro">Prima versiune a noului Soplos ISO Builder, scris în Tauri 2, Rust și Svelte, care înlocuiește scripturile folosite până acum.</p>
+        <p xml:lang="ru">Первая версия нового Soplos ISO Builder на Tauri 2, Rust и Svelte, заменяющая использовавшиеся ранее shell-скрипты.</p>
+        <ul>
+          <li>Added: a cover page and a manager with the sections Editions, Prepare, Build and History.</li>
+          <li xml:lang="es">Añadido: una portada y un gestor con las secciones Ediciones, Preparar, Construir e Historial.</li>
+          <li xml:lang="fr">Ajouté : une page d’accueil et un gestionnaire avec les sections Éditions, Préparer, Construire et Historique.</li>
+          <li xml:lang="pt">Adicionado: uma capa e um gestor com as secções Edições, Preparar, Construir e Histórico.</li>
+          <li xml:lang="de">Neu: eine Startseite und eine Verwaltung mit den Bereichen Editionen, Vorbereiten, Bauen und Verlauf.</li>
+          <li xml:lang="it">Aggiunto: una copertina e un gestore con le sezioni Edizioni, Prepara, Crea e Cronologia.</li>
+          <li xml:lang="ro">Adăugat: o pagină de întâmpinare și un manager cu secțiunile Ediții, Pregătire, Construire și Istoric.</li>
+          <li xml:lang="ru">Добавлено: стартовая страница и менеджер с разделами «Редакции», «Подготовка», «Сборка» и «История».</li>
+          <li>Added: Boro, Tyron and Tyson editions, new editions from a form, and their identity files.</li>
+          <li xml:lang="es">Añadido: las ediciones Boro, Tyron y Tyson, ediciones nuevas desde un formulario y sus ficheros de identidad.</li>
+          <li xml:lang="fr">Ajouté : les éditions Boro, Tyron et Tyson, de nouvelles éditions à partir d’un formulaire et leurs fichiers d’identité.</li>
+          <li xml:lang="pt">Adicionado: as edições Boro, Tyron e Tyson, novas edições a partir de um formulário e os seus ficheiros de identidade.</li>
+          <li xml:lang="de">Neu: die Editionen Boro, Tyron und Tyson, neue Editionen über ein Formular und ihre Identitätsdateien.</li>
+          <li xml:lang="it">Aggiunto: le edizioni Boro, Tyron e Tyson, nuove edizioni da un modulo e i relativi file di identità.</li>
+          <li xml:lang="ro">Adăugat: edițiile Boro, Tyron și Tyson, ediții noi dintr-un formular și fișierele lor de identitate.</li>
+          <li xml:lang="ru">Добавлено: редакции Boro, Tyron и Tyson, создание новых редакций через форму и их файлы идентификации.</li>
+          <li>Added: system checks with solutions run as administrator after a confirmation, including the creation of the live user.</li>
+          <li xml:lang="es">Añadido: comprobaciones del sistema con soluciones que se ejecutan como administrador tras una confirmación, incluida la creación del usuario live.</li>
+          <li xml:lang="fr">Ajouté : des vérifications du système avec des solutions exécutées en administrateur après confirmation, dont la création de l’utilisateur live.</li>
+          <li xml:lang="pt">Adicionado: verificações do sistema com soluções executadas como administrador após confirmação, incluindo a criação do utilizador live.</li>
+          <li xml:lang="de">Neu: Systemprüfungen mit Lösungen, die nach Bestätigung als Administrator ausgeführt werden, einschließlich des Anlegens des Live-Benutzers.</li>
+          <li xml:lang="it">Aggiunto: controlli del sistema con soluzioni eseguite come amministratore dopo una conferma, compresa la creazione dell’utente live.</li>
+          <li xml:lang="ro">Adăugat: verificări ale sistemului cu soluții rulate ca administrator după o confirmare, inclusiv crearea utilizatorului live.</li>
+          <li xml:lang="ru">Добавлено: проверки системы с исправлениями, выполняемыми от имени администратора после подтверждения, включая создание live-пользователя.</li>
+          <li>Added: the build of the ISO in four stages, which can be cancelled and is logged to /var/log/soplos-iso-builder.log.</li>
+          <li xml:lang="es">Añadido: la construcción de la ISO en cuatro etapas, que se puede cancelar y queda registrada en /var/log/soplos-iso-builder.log.</li>
+          <li xml:lang="fr">Ajouté : la construction de l’ISO en quatre étapes, annulable et journalisée dans /var/log/soplos-iso-builder.log.</li>
+          <li xml:lang="pt">Adicionado: a construção da ISO em quatro etapas, que pode ser cancelada e fica registada em /var/log/soplos-iso-builder.log.</li>
+          <li xml:lang="de">Neu: der Bau der ISO in vier Schritten, abbrechbar und in /var/log/soplos-iso-builder.log protokolliert.</li>
+          <li xml:lang="it">Aggiunto: la creazione dell’ISO in quattro fasi, annullabile e registrata in /var/log/soplos-iso-builder.log.</li>
+          <li xml:lang="ro">Adăugat: construirea ISO-ului în patru etape, care poate fi anulată și este jurnalizată în /var/log/soplos-iso-builder.log.</li>
+          <li xml:lang="ru">Добавлено: сборка ISO в четыре этапа с возможностью отмены и журналом в /var/log/soplos-iso-builder.log.</li>
+          <li>Added: the desktop settings of Xfce and Plasma are saved to /etc/skel, and the copy of the system leaves out ssh and gnupg keys and ISO Builder itself.</li>
+          <li xml:lang="es">Añadido: los ajustes de escritorio de Xfce y Plasma se guardan en /etc/skel, y la copia del sistema deja fuera las claves de ssh y gnupg y el propio ISO Builder.</li>
+          <li xml:lang="fr">Ajouté : les réglages de bureau de Xfce et Plasma sont enregistrés dans /etc/skel, et la copie du système exclut les clés ssh et gnupg ainsi qu’ISO Builder.</li>
+          <li xml:lang="pt">Adicionado: as definições do ambiente de trabalho do Xfce e do Plasma são guardadas em /etc/skel, e a cópia do sistema exclui as chaves ssh e gnupg e o próprio ISO Builder.</li>
+          <li xml:lang="de">Neu: Die Desktop-Einstellungen von Xfce und Plasma werden in /etc/skel gespeichert; die Systemkopie lässt ssh- und gnupg-Schlüssel und den ISO Builder selbst aus.</li>
+          <li xml:lang="it">Aggiunto: le impostazioni del desktop di Xfce e Plasma vengono salvate in /etc/skel, e la copia del sistema esclude le chiavi ssh e gnupg e lo stesso ISO Builder.</li>
+          <li xml:lang="ro">Adăugat: setările de desktop Xfce și Plasma sunt salvate în /etc/skel, iar copia sistemului omite cheile ssh și gnupg și chiar ISO Builder.</li>
+          <li xml:lang="ru">Добавлено: настройки рабочего стола Xfce и Plasma сохраняются в /etc/skel, а в копию системы не попадают ключи ssh и gnupg и сам ISO Builder.</li>
+          <li>Added: a history of the ISOs, with their size and date.</li>
+          <li xml:lang="es">Añadido: un historial de las ISOs, con su tamaño y fecha.</li>
+          <li xml:lang="fr">Ajouté : un historique des ISO, avec leur taille et leur date.</li>
+          <li xml:lang="pt">Adicionado: um histórico das ISOs, com o tamanho e a data.</li>
+          <li xml:lang="de">Neu: ein Verlauf der ISOs mit Größe und Datum.</li>
+          <li xml:lang="it">Aggiunto: una cronologia delle ISO, con dimensione e data.</li>
+          <li xml:lang="ro">Adăugat: un istoric al ISO-urilor, cu dimensiunea și data.</li>
+          <li xml:lang="ru">Добавлено: история образов ISO с размером и датой.</li>
+          <li>Added: interface in eight languages, light and dark theme and a window without the frame of the system.</li>
+          <li xml:lang="es">Añadido: interfaz en ocho idiomas, tema claro y oscuro y ventana sin el marco del sistema.</li>
+          <li xml:lang="fr">Ajouté : interface en huit langues, thème clair et sombre et fenêtre sans le cadre du système.</li>
+          <li xml:lang="pt">Adicionado: interface em oito idiomas, tema claro e escuro e janela sem a moldura do sistema.</li>
+          <li xml:lang="de">Neu: Oberfläche in acht Sprachen, helles und dunkles Design und ein Fenster ohne Systemrahmen.</li>
+          <li xml:lang="it">Aggiunto: interfaccia in otto lingue, tema chiaro e scuro e finestra senza la cornice del sistema.</li>
+          <li xml:lang="ro">Adăugat: interfață în opt limbi, temă luminoasă și întunecată și fereastră fără cadrul sistemului.</li>
+          <li xml:lang="ru">Добавлено: интерфейс на восьми языках, светлая и тёмная темы и окно без системной рамки.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

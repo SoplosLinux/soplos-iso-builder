@@ -1,0 +1,108 @@
+{
+  "codename": "tyson",
+  "name": "Soplos Linux Tyson",
+  "version": "2026.12",
+  "iso": {
+    "fileName": "soplos-linux-{codename}-{version}.iso",
+    "volumeId": "soplos-linux-live",
+    "hostname": "soplos"
+  },
+  "liveUser": "liveuser",
+  "displayManager": "plasmalogin",
+  "tree": {
+    "menuName": "Soplos Tyson",
+    "diskInfo": "Soplos Linux Tyson - Release amd64 (Live)",
+    "welcomeText": "Welcome to Soplos Linux Tyson",
+    "releaseLabel": "Soplos Linux Tyson",
+    "releaseDescription": "Soplos Linux Tyson (Live)"
+  },
+  "desktop": {
+    "id": "plasma",
+    "skelExport": "sync",
+    "skel": {
+      "sync": [
+        ".bash_logout",
+        ".bashrc",
+        ".face",
+        ".profile",
+        ".zshrc",
+        ".config/autostart/org.soplos.welcome.desktop",
+        ".config/dolphinrc",
+        ".config/fastfetch/config.jsonc",
+        ".config/ghostty/config.ghostty",
+        ".config/gtk-3.0/assets",
+        ".config/gtk-3.0/colors.css",
+        ".config/gtk-3.0/gtk.css",
+        ".config/gtk-3.0/settings.ini",
+        ".config/gtk-3.0/window_decorations.css",
+        ".config/gtk-4.0/colors.css",
+        ".config/gtk-4.0/gtk.css",
+        ".config/gtk-4.0/settings.ini",
+        ".config/gtk-4.0/window_decorations.css",
+        ".config/kactivitymanagerdrc",
+        ".config/kcminputrc",
+        ".config/kconf_updaterc",
+        ".config/kded6rc",
+        ".config/kdedefaults/kcminputrc",
+        ".config/kdedefaults/kdeglobals",
+        ".config/kdedefaults/ksplashrc",
+        ".config/kdedefaults/kwinrc",
+        ".config/kdedefaults/package",
+        ".config/kdedefaults/plasmarc",
+        ".config/kdeglobals",
+        ".config/kglobalshortcutsrc",
+        ".config/kscreenlockerrc",
+        ".config/kservicemenurc",
+        ".config/ksmserverrc",
+        ".config/ksplashrc",
+        ".config/kwinrc",
+        ".config/mimeapps.list",
+        ".config/neofetch/config.conf",
+        ".config/pavucontrol.ini",
+        ".config/plasma-org.kde.plasma.desktop-appletsrc",
+        ".config/plasma-welcomerc",
+        ".config/plasmarc",
+        ".config/plasmashellrc",
+        ".config/Trolltech.conf",
+        ".config/xsettingsd/xsettingsd.conf",
+        ".local/share/kxmlgui5/dolphin/dolphinui.rc",
+        ".local/state/dolphinstaterc"
+      ],
+      "links": [
+        { "path": ".themes/Orchis-Orange", "target": "/usr/share/themes/Orchis-Orange" },
+        { "path": ".themes/Orchis-Orange-Compact", "target": "/usr/share/themes/Orchis-Orange-Compact" },
+        { "path": ".themes/Orchis-Orange-Dark", "target": "/usr/share/themes/Orchis-Orange-Dark" },
+        { "path": ".themes/Orchis-Orange-Dark-Compact", "target": "/usr/share/themes/Orchis-Orange-Dark-Compact" },
+        { "path": ".themes/Orchis-Orange-Light", "target": "/usr/share/themes/Orchis-Orange-Light" },
+        { "path": ".themes/Orchis-Orange-Light-Compact", "target": "/usr/share/themes/Orchis-Orange-Light-Compact" }
+      ],
+      "clean": [
+        { "path": ".local/state/dolphinstaterc", "dropLinesContaining": ["Virtual-"] }
+      ]
+    },
+    "injectIntoLiveUser": [],
+    "extraExcludes": [
+      "/var/lib/tpm2-tss/*",
+      "/var/lib/systemd/coredump/*",
+      "/home/*/.mozilla",
+      "/home/*/.cache",
+      "/home/*/Plantillas",
+      "/home/*/.local/share/Trash"
+    ],
+    "cleanupHome": [
+      ".local/share/RecentDocuments",
+      ".local/share/recently-used.xbel",
+      ".local/share/user-places.xbel.bak",
+      ".local/share/kate",
+      ".config/katerc",
+      ".config/katemetainfos",
+      ".local/share/kactivitymanagerd",
+      ".local/share/klipper",
+      ".cache",
+      ".local/share/Trash",
+      ".bash_history",
+      ".local/share/fish/fish_history"
+    ],
+    "cleanupRoot": []
+  }
+}

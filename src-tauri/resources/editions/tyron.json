@@ -1,0 +1,102 @@
+{
+  "codename": "tyron",
+  "name": "Soplos Linux Tyron",
+  "version": "2026.12",
+  "iso": {
+    "fileName": "soplos-linux-{codename}-{version}.iso",
+    "volumeId": "soplos-linux-live",
+    "hostname": "soplos"
+  },
+  "liveUser": "liveuser",
+  "displayManager": "lightdm",
+  "tree": {
+    "menuName": "Soplos Tyron",
+    "diskInfo": "Soplos Linux Tyron",
+    "welcomeText": "Welcome to Soplos Linux Tyron",
+    "releaseLabel": "Soplos Linux Tyron",
+    "releaseDescription": "Soplos Linux Tyron (Live)"
+  },
+  "desktop": {
+    "id": "xfce",
+    "skelExport": "sync",
+    "skel": {
+      "sync": [
+        ".bash_logout",
+        ".bashrc",
+        ".face",
+        ".face.icon",
+        ".profile",
+        ".zshrc",
+        ".config/autostart/org.soplos.welcome.desktop",
+        ".config/fastfetch/config.jsonc",
+        ".config/ghostty/config",
+        ".config/ghostty/config.ghostty",
+        ".config/mimeapps.list",
+        ".config/Mousepad/accels.scm",
+        ".config/neofetch/config.conf",
+        ".config/pavucontrol.ini",
+        ".config/Thunar/accels.scm",
+        ".config/Thunar/uca.xml",
+        ".config/xarchiver/xarchiverrc",
+        ".config/yad.conf",
+        ".config/xfce4/desktop/icons.screen0.yaml",
+        ".config/xfce4/helpers.rc",
+        ".config/xfce4/panel/docklike-1.rc",
+        ".config/xfce4/terminal/terminalrc",
+        ".config/xfce4/xfce4-screenshooter",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/displays.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/keyboard-layout.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/keyboards.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/parole.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/ristretto.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-preferred-applications.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-screenshooter.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-settings-editor.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-settings-manager.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
+      ],
+      "links": [
+        { "path": ".themes/Orchis-Orange", "target": "/usr/share/themes/Orchis-Orange" },
+        { "path": ".themes/Orchis-Orange-Compact", "target": "/usr/share/themes/Orchis-Orange-Compact" },
+        { "path": ".themes/Orchis-Orange-Dark", "target": "/usr/share/themes/Orchis-Orange-Dark" },
+        { "path": ".themes/Orchis-Orange-Dark-Compact", "target": "/usr/share/themes/Orchis-Orange-Dark-Compact" },
+        { "path": ".themes/Orchis-Orange-Light", "target": "/usr/share/themes/Orchis-Orange-Light" },
+        { "path": ".themes/Orchis-Orange-Light-Compact", "target": "/usr/share/themes/Orchis-Orange-Light-Compact" }
+      ],
+      "clean": [
+        { "path": ".config/xfce4/xfce4-screenshooter", "dropLinesContaining": ["/home/liveuser"] },
+        {
+          "path": ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml",
+          "dropPropertyBlocks": ["monitor"]
+        }
+      ]
+    },
+    "injectIntoLiveUser": [],
+    "extraExcludes": [
+      "/home/*/.mozilla",
+      "/home/*/.cache",
+      "/home/*/Plantillas",
+      "/home/*/.local/share/Trash"
+    ],
+    "cleanupHome": [
+      ".local/share/recently-used.xbel",
+      ".local/share/xfce4/clipman"
+    ],
+    "cleanupRoot": [
+      "/var/log/*",
+      "/var/cache/apt/archives/*.deb",
+      "/var/tmp/*",
+      "/tmp/*"
+    ]
+  }
+}

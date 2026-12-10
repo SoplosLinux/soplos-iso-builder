@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "soplos-iso-builder",
+  "version": "3.0.0-1",
+  "identifier": "org.soplos.isobuilder",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:1435",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Soplos ISO Builder",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb"
+    ],
+    "publisher": "Sergi Perich",
+    "homepage": "https://soplos.org",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "category": "Utility",
+    "shortDescription": "Build a live ISO of Soplos Linux",
+    "longDescription": "Soplos ISO Builder turns a Soplos Linux installed in a virtual machine into a live ISO, step by step: it checks the system, makes the initrd of the live session, copies and cleans the system, and builds the squashfs and the ISO.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "section": "admin",
+        "priority": "optional",
+        "depends": [
+          "pkexec",
+          "sudo",
+          "rsync",
+          "dracut",
+          "squashfs-tools",
+          "grub-common",
+          "grub-pc-bin",
+          "grub-efi-amd64-bin",
+          "xorriso",
+          "mtools"
+        ],
+        "recommends": [
+          "dconf-cli"
+        ],
+        "changelog": "../CHANGELOG.md",
+        "files": {
+          "/usr/share/metainfo/org.soplos.isobuilder.metainfo.xml": "resources/appstream/org.soplos.isobuilder.metainfo.xml",
+          "/usr/share/polkit-1/actions/org.soplos.isobuilder.policy": "resources/polkit/org.soplos.isobuilder.policy",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot01.png": "resources/screenshots/screenshot01.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot02.png": "resources/screenshots/screenshot02.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot03.png": "resources/screenshots/screenshot03.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot04.png": "resources/screenshots/screenshot04.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot05.png": "resources/screenshots/screenshot05.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot06.png": "resources/screenshots/screenshot06.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot07.png": "resources/screenshots/screenshot07.png",
+          "/usr/share/doc/soplos-iso-builder/screenshots/screenshot08.png": "resources/screenshots/screenshot08.png"
+        }
+      }
+    }
+  }
+}

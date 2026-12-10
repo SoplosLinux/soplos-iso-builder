@@ -1,0 +1,59 @@
+{
+  "codename": "boro",
+  "name": "Soplos Linux Boro",
+  "version": "2026.12",
+  "iso": {
+    "fileName": "soplos-linux-{codename}-{version}.iso",
+    "volumeId": "soplos-linux-live",
+    "hostname": "soplos"
+  },
+  "liveUser": "liveuser",
+  "displayManager": "gdm3",
+  "tree": {
+    "menuName": "Soplos Boro",
+    "diskInfo": "Soplos Linux Boro",
+    "welcomeText": "Welcome to Soplos Linux Boro",
+    "releaseLabel": "Soplos Linux Boro",
+    "releaseDescription": "Soplos Linux Boro (Live)"
+  },
+  "desktop": {
+    "id": "gnome",
+    "skelExport": "gnome-dconf",
+    "injectIntoLiveUser": [".config/dconf"],
+    "extraExcludes": [
+      "/home/*/.cache/*",
+      "/home/*/.local/share/Trash/*",
+      "/home/*/.local/share/gvfs-metadata/*",
+      "/home/*/.local/share/recently-used.xbel",
+      "/home/*/.local/share/recently-used.xbel.bak",
+      "/home/*/.recently-used",
+      "/home/*/.recently-used.xbel",
+      "/home/*/.config/gtk-3.0/bookmarks",
+      "/home/*/.config/gtk-4.0/bookmarks",
+      "/home/*/.thumbnails/*",
+      "/home/*/.local/share/thumbnails/*",
+      "/home/*/.gvfs",
+      "/home/*/.dbus",
+      "/home/*/.Xauthority",
+      "/home/*/.ICEauthority",
+      "/home/*/.config/session/*",
+      "/home/*/.local/share/xorg/*",
+      "/home/*/.local/share/sddm/xorg-session.log",
+      "/home/*/.viminfo",
+      "/home/*/.lesshst",
+      "/home/*/.python_history",
+      "/var/lib/mlocate/mlocate.db",
+      "/var/lib/gdm3/seat0/*"
+    ],
+    "cleanupHome": [
+      ".mozilla",
+      ".cache/clipboard-indicator",
+      ".local/share/clipboard-indicator",
+      ".local/share/gnome-shell/extensions/clipboard-indicator@tudmotu.com/history.json",
+      ".local/share/gnome-shell/notifications"
+    ],
+    "cleanupRoot": [
+      "/etc/skel/.local/share/gnome-shell/notifications"
+    ]
+  }
+}

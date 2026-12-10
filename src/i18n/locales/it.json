@@ -1,0 +1,333 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Riduci a icona",
+      "maximize": "Ingrandisci",
+      "restore": "Ripristina",
+      "close": "Chiudi"
+    }
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Annulla",
+    "close": "Chiudi"
+  },
+  "sidebar": {
+    "switchToLight": "Passa al tema chiaro",
+    "switchToDark": "Passa al tema scuro",
+    "interfaceLanguage": "Lingua di questa finestra",
+    "aboutTooltip": "Informazioni su Soplos ISO Builder (F1)"
+  },
+  "about": {
+    "version": "Versione {version}",
+    "tagline": "Lo strumento che crea le ISO di Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Rilasciato con licenza GPL-3.0 o successiva"
+  },
+  "tabs": {
+    "cover": { "label": "Pagina iniziale" },
+    "edition": { "label": "Edizioni", "title": "Edizioni" },
+    "prepare": { "label": "Prepara", "title": "Prepara il sistema" },
+    "build": { "label": "Costruisci", "title": "Costruisci la ISO" },
+    "history": { "label": "Cronologia", "title": "ISO costruite" }
+  },
+  "cover": {
+    "tagline": "Trasforma una Soplos installata in una macchina virtuale in una ISO live.",
+    "needs": "Cosa serve",
+    "needVm": "Soplos Linux installato in una macchina virtuale e preparato con l'utente {user}. Se quell'utente non esiste, il costruttore lo crea.",
+    "needSpace": "Spazio libero in /home: almeno quanto occupa il sistema, per la sua copia.",
+    "needNet": "Internet, per installare ciò che manca.",
+    "wizard": {
+      "title": "Creare la mia edizione",
+      "text": "Passo dopo passo, per chi prepara la propria edizione di Soplos con un altro desktop. La sua ISO viene rivista da Soplos prima di diventare ufficiale."
+    },
+    "ready": "Questo sistema è pronto per costruire",
+    "todo": "Da fare prima di costruire: {count}",
+    "prepare": "Prepara il sistema"
+  },
+  "home": {
+    "status": {
+      "ready": "Pronto per costruire",
+      "todo": "Prima di costruire c'è qualcosa da fare"
+    },
+    "change": "Cambia",
+    "goBuild": "Vai a Costruisci",
+    "todo": "Da fare prima di costruire",
+    "advice": "Consigliato",
+    "allChecks": "Tutti i controlli",
+    "fix": {
+      "copy": "Copia",
+      "copied": "Copiato",
+      "do": "Fallo",
+      "confirm": "Il costruttore eseguirà questo come amministratore:",
+      "confirmDanger": "Questi utenti e tutti i loro file verranno eliminati, senza possibilità di tornare indietro: {users}.",
+      "showCommand": "Vedi cosa esegue",
+      "hideCommand": "Nascondi",
+      "blocked": {
+        "loginAsLiveUser": "Esci e accedi come {user} per farlo: non si può eliminare un utente con la sessione aperta."
+      },
+      "packages": {
+        "title": "Installa gli strumenti mancanti",
+        "text": "La costruzione usa programmi che non sono ancora installati in questo sistema."
+      },
+      "recommended": {
+        "title": "Installa i pacchetti consigliati",
+        "text": "Non servono per costruire, ma la ISO è migliore con essi: il firmware NVIDIA la fa avviare sulle schede da Turing in poi, e soplos-release mantiene aggiornati i file di identità del sistema."
+      },
+      "privilege": {
+        "title": "Installa sudo",
+        "text": "La parte della costruzione che richiede i diritti di amministratore gira con sudo o pkexec, e nessuno dei due è installato."
+      },
+      "kernelFiles": {
+        "title": "Ripristina i file del kernel in uso",
+        "text": "Manca /boot/vmlinuz-{kernel} o /boot/initrd.img-{kernel}. Reinstalla quel kernel (il Kernel Installer può farlo) oppure avvia il sistema con un kernel installato."
+      },
+      "identity": {
+        "title": "Costruisci dal sistema giusto",
+        "text": "I file di identità di questo sistema appartengono a un'edizione diversa da quella scelta. Scegli in Edizioni quella di questo sistema, oppure costruisci dalla macchina virtuale dell'edizione scelta."
+      },
+      "liveUser": {
+        "title": "Crea l'utente {user}",
+        "text": "La ISO si fa dalla sessione di {user}, l'utente della sessione live. Il costruttore lo crea come nelle VM di Soplos: senza password e con i diritti di amministratore senza password. Poi esci e accedi come {user}."
+      },
+      "otherUsers": {
+        "title": "Rimuovi gli altri utenti",
+        "text": "Questi utenti finirebbero nella ISO con i loro file: {users}."
+      },
+      "microcode": {
+        "title": "Installa il microcode del processore",
+        "text": "L'initrd della sessione live porta il microcode dei processori Intel e AMD, e in questo sistema non ce n'è installato nessuno."
+      },
+      "space": {
+        "title": "Libera spazio",
+        "text": "La copia del sistema richiede circa {used}, e in /home sono liberi solo {free}."
+      },
+      "displayManager": {
+        "title": "Installa il gestore di accesso {name}",
+        "text": "L'edizione usa {name} e non è in questo sistema. Installa il suo pacchetto."
+      }
+    }
+  },
+  "build": {
+    "summary": "La ISO verrà creata come {path}. La copia del sistema richiede circa {used}, e in /home sono liberi {free}.",
+    "stage": {
+      "prepare": { "title": "Prepara", "text": "I file della ISO, le impostazioni del desktop e l'initrd della sessione live." },
+      "copy": { "title": "Copia il sistema", "text": "Una copia pulita, senza le tracce d'uso." },
+      "compress": { "title": "Comprimilo", "text": "La copia diventa lo squashfs, l'immagine della sessione live." },
+      "iso": { "title": "Crea la ISO", "text": "La ISO avviabile; i file di lavoro vengono rimossi." }
+    },
+    "version": "Versione",
+    "date": "Data di rilascio",
+    "identityTitle": "Cosa dice l'ISO sul sistema",
+    "identitySummary": "L'ISO dirà {name} {version}, rilasciata il {date}.",
+    "identityModified": "Modificato",
+    "identityRestore": "Ripristina",
+    "identityText": "Puoi modificare ciascuno: ciò che scrivi è ciò che porta l'ISO. Questi file sono scritti nella copia del sistema, non in questo: l'identità (os-release, lsb-release, issue) e la metainfo della distribuzione, che i centri software mostrano con le sue versioni. Le versioni della metainfo sono sostituite da quella di questa costruzione: l'elenco non cresce.",
+    "start": "Costruisci l'ISO",
+    "hint": "La costruzione viene eseguita come amministratore e fa modifiche reali. Richiede molto tempo e lo spazio libero indicato sopra. La versione scritta qui è anche quella che l'ISO porta in os-release, lsb-release e issue, quindi un sistema del 2026.12 può costruire un'ISO del 2027.01.",
+    "finished": "Costruzione terminata.",
+    "buildFailed": "La costruzione si è fermata con un errore. La barra in basso ha i dettagli.",
+    "buildCancelled": "Costruzione annullata.",
+    "blocked": "Un controllo del sistema non riesce. Risolvilo in Prepara prima di costruire.",
+    "confirmTitle": "Costruire {edition}?",
+    "confirmText": "Il costruttore farà modifiche reali come amministratore: crea l'albero dell'ISO in /home/iso, l'initrd, una copia di questo sistema in /home/live-build (eliminata alla fine) e l'ISO {path}. Richiede molto tempo. Puoi annullare dalla barra in basso.",
+    "confirmButton": "Costruisci",
+    "details": "Dettagli tecnici"
+  },
+  "history": {
+    "none": "Non c'è ancora nessuna ISO in /home/{user}.",
+    "open": "Apri la cartella",
+    "reload": "Rileggi"
+  },
+  "edition": {
+    "available": "Edizioni",
+    "thisSystem": "Questo sistema",
+    "name": "Nome",
+    "codename": "Nome in codice",
+    "version": "Versione",
+    "isoFile": "File ISO",
+    "volume": "Etichetta del volume",
+    "liveUser": "Utente live",
+    "desktop": "Desktop",
+    "displayManager": "Gestore di accesso",
+    "details": "Dettagli",
+    "copyRules": "Regole della copia",
+    "cleanupItems": "Elementi ripuliti nella copia",
+    "loadError": "Non è stato possibile leggere le edizioni.",
+    "hint": "I dati di ogni edizione si leggono da /usr/share/soplos-iso-builder/editions e da ~/.config/soplos-iso-builder/editions; una nuova edizione ha bisogno solo del proprio file, e il pulsante qui sopra lo crea.",
+    "identity": {
+      "title": "File di identità e metainfo dell'edizione",
+      "official": "Il pacchetto soplos-release li porta con la versione di questo sistema. La costruzione li scrive di nuovo nella copia con la versione e la data scelte durante la costruzione: questo sistema non viene modificato.",
+      "draft": "Il costruttore li scrive nella copia del sistema; l'edizione resta Soplos."
+    },
+    "new": {
+      "button": "Nuova edizione",
+      "title": "Nuova edizione",
+      "codenameHint": "lettere minuscole, cifre e trattini",
+      "create": "Crea",
+      "saved": "Edizione salvata in {path}",
+      "sessionNone": "In questo sistema non è stato trovato alcun gestore di sessione. Vengono proposti quelli abituali.",
+      "sessionUnknown": "Soplos Linux Installer non conosce questo gestore di sessione: dopo l'installazione l'utente live continuerebbe ad accedere senza password. Non è bloccante."
+    }
+  },
+  "official": {
+    "title": "Le mie ISO",
+    "intro": "Le tue ISO si fanno da questa macchina così com'è: il builder non crea, non sostituisce e non ripara nulla. Fa solo quello che scegli qui.",
+    "thisSystem": "questo sistema",
+    "saved": "Salvato",
+    "unsaved": "Ci sono modifiche non salvate",
+    "save": "Salva",
+    "reset": "Valori predefiniti",
+    "resetTitle": "Tornare ai valori predefiniti",
+    "resetText": "Le tue impostazioni di {name} vengono sostituite da quelle degli script di sempre.",
+    "build": "Costruisci l'ISO",
+    "buildTitle": "Costruisci {name} {version}",
+    "buildText": "La costruzione viene eseguita come amministratore: copia questo sistema, crea lo squashfs e lascia l'ISO in {path}. Prima vengono salvate le tue impostazioni.",
+    "change": "Cambia",
+    "close": "Chiudi",
+    "phases": {
+      "dconf": "Impostazioni GNOME",
+      "skel": "Impostazioni del desktop",
+      "initrd": "Initrd",
+      "copy": "Copia del sistema",
+      "squashfs": "Compressione",
+      "iso": "ISO"
+    },
+    "iso": {
+      "heading": "L'ISO",
+      "version": "Versione",
+      "date": "Data di rilascio (vuota: il giorno della costruzione)",
+      "name": "Nome del file ({version} è la versione)",
+      "folder": "Cartella dove viene lasciata",
+      "volume": "Nome del volume",
+      "hostname": "Nome del computer nella sessione live",
+      "liveUser": "Utente della sessione live",
+      "compression": "Compressione"
+    },
+    "desktop": {
+      "heading": "Impostazioni del desktop",
+      "summaryOff": "Non si toccano: /etc/skel va nell'ISO come lo hai",
+      "summaryGnome": "Le impostazioni GNOME di {user} si salvano per i nuovi utenti",
+      "summaryFiles": "{count} file di {user} si salvano per i nuovi utenti",
+      "gnome": "Salvare le impostazioni GNOME per i nuovi utenti",
+      "gnomeHelp": "Come lo script gsettings: il desktop di questo utente passa a /etc/skel, senza la tastiera, le cronologie né i monitor.",
+      "files": "Salvare le impostazioni del desktop per i nuovi utenti",
+      "filesHelp": "I file dell'elenco si copiano dalla home di questo utente in /etc/skel, ciò con cui parte ogni nuovo utente.",
+      "user": "Utente",
+      "fileList": "File che si copiano (uno per riga, dalla home)",
+      "links": "Collegamenti che avrà /etc/skel (uno per riga: percorso -> destinazione)",
+      "clean": "Togliere i monitor e i percorsi di questa macchina",
+      "cleanHelp": "Perché ogni nuovo utente usi i monitor del proprio computer.",
+      "live": "Dare all'utente live le stesse impostazioni GNOME",
+      "liveHelp": "La sessione live parte con le impostazioni salvate per i nuovi utenti."
+    },
+    "boot": {
+      "heading": "Avvio della sessione live",
+      "summaryOn": "L'initrd e il kernel si rifanno con il kernel in uso",
+      "summaryOff": "Si usano l'initrd e il kernel che hai in /home/iso/boot",
+      "make": "Rifare l'initrd e il kernel",
+      "makeHelp": "Come lo script initrd. Senza spunta, nell'ISO va quello che hai in /home/iso/boot.",
+      "tree": "/home/iso non si cambia mai: il GRUB, il suo tema e il resto vanno nell'ISO come li hai."
+    },
+    "copy": {
+      "heading": "Cosa entra nell'ISO",
+      "summary": "{excludes} regole lasciano fuori cose · {cleanup} cose si cancellano dalla copia",
+      "excludes": "Cosa non si copia (una regola di rsync per riga)",
+      "cleanup": "Cosa si cancella dalla copia (un percorso per riga; * vale qualsiasi nome di una cartella)",
+      "includes": "Cosa si copia sempre (una regola per riga)",
+      "builder": "Togliere ISO Builder dall'ISO",
+      "builderHelp": "È installato su questa macchina per costruire; l'ISO non ne ha bisogno.",
+      "gdm": "Controllare che gdm3 abbia tutte le sue librerie",
+      "gdmHelp": "Come lo script iso di Boro: se la schermata di accesso non partisse, la costruzione si ferma."
+    },
+    "identity": {
+      "heading": "Identità del sistema",
+      "summaryNone": "Quella di questa macchina, con la versione {version}",
+      "summarySome": "{count} file con il tuo testo",
+      "help": "Questi file dicono quale sistema e quale versione è l'ISO. Vanno come li ha questa macchina, con la versione {version} in os-release, lsb-release e nel metainfo. Se ne modifichi uno, va il tuo testo così com'è.",
+      "asSystem": "Con la versione {version}",
+      "mine": "Il tuo testo",
+      "edit": "Modifica",
+      "undo": "Usare quello di questa macchina",
+      "missing": "Non c'è su questa macchina"
+    },
+    "isos": {
+      "heading": "ISO in {folder}",
+      "none": "In quella cartella non c'è ancora nessuna ISO.",
+      "open": "Apri la cartella",
+      "reload": "Rileggi"
+    }
+  },
+  "jobs": {
+    "close": "Chiudi",
+    "hideLog": "Nascondi dettagli",
+    "showLog": "Mostra dettagli",
+    "done": "Completato",
+    "failed": "Errore",
+    "cancelled": "Annullato",
+    "notify": {
+      "done": "L'ISO è pronta",
+      "failed": "La costruzione dell'ISO non è riuscita",
+      "cancelled": "La costruzione dell'ISO è stata annullata",
+      "seeLog": "I dettagli sono nella barra in basso di Soplos ISO Builder."
+    },
+    "steps": {
+      "build": "Costruzione dell'ISO",
+      "dconf": "Passo {index} di {total}: impostazioni GNOME in /etc/skel",
+      "tree": "Passo {index} di {total}: albero della ISO",
+      "skel": "Passo {index} di {total}: impostazioni del desktop in /etc/skel",
+      "initrd": "Passo {index} di {total}: initrd live",
+      "copy": "Passo {index} di {total}: copia del sistema",
+      "cleanup": "Passo {index} di {total}: pulizia della copia",
+      "squashfs": "Passo {index} di {total}: squashfs",
+      "iso": "Passo {index} di {total}: ISO",
+      "finish": "Passo {index} di {total}: fine"
+    }
+  },
+  "report": {
+    "failed": "Non è stato possibile leggere il sistema.",
+    "checkAgain": "Controlla di nuovo",
+    "check": {
+      "privilege": { "ok": "Trovato sudo o pkexec: la parte privilegiata può girare come root", "fail": "Non sono stati trovati né sudo né pkexec" },
+      "tool": { "ok": "{name} è installato", "fail": "{name} non è installato (pacchetto {package})" },
+      "package": { "ok": "{name} è installato", "warn": "{name} non è installato: serve perché la ISO si avvii sulle schede NVIDIA da Turing in poi (l'initrd porta il loro firmware GSP)" },
+      "displayManager": { "ok": "Il gestore di accesso {name} è installato", "fail": "Il gestore di accesso {name} non è stato trovato" },
+      "kernel": { "ok": "Kernel {kernel}: /boot/vmlinuz-{kernel} c'è", "fail": "Manca /boot/vmlinuz-{kernel}" },
+      "initrdLink": { "ok": "/boot/initrd.img-{kernel} c'è", "fail": "Manca /boot/initrd.img-{kernel}" },
+      "microcode": { "ok": "Microcode trovato: {dirs}", "warn": "Nessuna cartella di microcode in /lib/firmware (intel-ucode o amd-ucode)" },
+      "grubPlatforms": { "ok": "GRUB per BIOS e UEFI è installato (grub-pc-bin e grub-efi-amd64-bin)", "fail": "Manca GRUB per BIOS o UEFI: bisogna installare {packages}" },
+      "identityDraft": { "ok": "Il sistema porta l'identità di {name} ({codename}); il costruttore scrive quella dell'edizione nella copia" },
+      "lsbDraft": { "ok": "lsb-release dice {codename}; il costruttore scrive quello dell'edizione nella copia" },
+      "releaseDraft": { "warn": "soplos-release {version} è installato: un suo aggiornamento riporterebbe l'identità di {codename} finché l'edizione non avrà un repository proprio" },
+      "identity": { "ok": "os-release dice {name} {version} ({codename}), come chiede l'edizione", "fail": "os-release dice {name} {version} ({codename}); l'edizione chiede {expected}" },
+      "lsb": { "ok": "lsb-release dice {codename} {version}", "fail": "lsb-release dice {codename} {version}; l'edizione chiede {expected}" },
+      "release": { "ok": "Il pacchetto soplos-release {version} è installato", "warn": "Il pacchetto soplos-release non è installato: nessuno mantiene i file di identità del sistema" },
+      "liveUser": { "ok": "L'utente live {user} esiste", "fail": "L'utente {user} non esiste: il sistema da cui si costruisce deve essere installato con l'utente {user} e la password {user}" },
+      "otherUsers": { "ok": "Nessun altro utente: niente di personale entra nella ISO", "warn": "Questo sistema ha altri utenti ({users}): i loro file e account finirebbero nella ISO" },
+      "space": { "ok": "{free} liberi in /home; il sistema usa {used}", "warn": "Solo {free} liberi in /home; il sistema usa {used}" },
+      "tree": { "ok": "{path} esiste", "warn": "{path} non esiste: il costruttore la crea" },
+      "workDir": { "ok": "{path} è libera", "warn": "{path} esiste da un'altra costruzione: viene svuotata" }
+    },
+    "initrd": {
+      "kernel": "Kernel in uso",
+      "found": "trovato",
+      "missing": "non trovato",
+      "storage": "Driver di archiviazione e USB",
+      "graphics": "Driver grafici",
+      "input": "Driver di input",
+      "firmware": "Cartelle di firmware",
+      "noCurrent": "Non ce n'è ancora"
+    },
+    "copy": {
+      "workDir": "Cartella di lavoro",
+      "rulesTitle": "Regole di rsync ({count})",
+      "cleanupTitle": "Rimosso dalla copia, dalla home di {user} e altrove",
+      "nothing": "Niente"
+    },
+    "iso": {
+      "none": "Non c'è",
+      "treeValue": "{present} file statici su {total} sono presenti",
+      "treeNone": "Non esiste: il costruttore la crea"
+    }
+  }
+}

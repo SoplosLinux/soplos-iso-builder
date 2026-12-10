@@ -1,0 +1,15 @@
+# Construcción
+node_modules/
+dist/
+src-tauri/target/
+.repack.*/
+
+# Scripts antiguos y skel de las máquinas virtuales: material personal y de terceros
+isobuilder/
+
+# Notas internas y grafo
+AGENTS.md
+PLAN.md
+INFORME_DISENO.md
+graphify-out/
+.graphifyignore
