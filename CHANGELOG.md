@@ -11,6 +11,7 @@ All notable changes to Soplos ISO Builder are documented in this file.
   in eight languages. Software centers and the releases panel of soplos.org read it from
   the package.
 - Screenshots of the program, shown in the metainfo and installed with the package.
+- `README.md`, with badges, screenshots and the description of the program.
 
 ## [3.0.0] - 2026-12-09
 
