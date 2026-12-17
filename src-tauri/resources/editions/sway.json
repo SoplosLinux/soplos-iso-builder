@@ -1,0 +1,82 @@
+{
+  "codename": "sway",
+  "name": "Soplos Linux Sway",
+  "version": "2026.12",
+  "iso": {
+    "fileName": "soplos-linux-{codename}-{version}.iso",
+    "volumeId": "soplos-linux-live",
+    "hostname": "soplos"
+  },
+  "liveUser": "liveuser",
+  "displayManager": "greetd",
+  "tree": {
+    "menuName": "Soplos Sway",
+    "diskInfo": "Soplos Linux Sway",
+    "welcomeText": "Welcome to Soplos Linux Sway",
+    "releaseLabel": "Soplos Linux Sway",
+    "releaseDescription": "Soplos Linux Sway (Live)"
+  },
+  "desktop": {
+    "id": "sway",
+    "skelExport": "sync",
+    "skel": {
+      "sync": [
+        ".bash_logout",
+        ".bashrc",
+        ".face",
+        ".face.icon",
+        ".gtkrc-2.0",
+        ".profile",
+        ".zshrc",
+        ".config/autostart/org.soplos.welcome.desktop",
+        ".config/autostart/vmware-user.desktop",
+        ".config/fastfetch/config.jsonc",
+        ".config/fuzzel/fuzzel.ini",
+        ".config/gtk-3.0/gtk.css",
+        ".config/gtk-3.0/settings.ini",
+        ".config/gtk-4.0/gtk.css",
+        ".config/gtk-4.0/settings.ini",
+        ".config/mako/config",
+        ".config/mimeapps.list",
+        ".config/Mousepad/accels.scm",
+        ".config/neofetch/config.conf",
+        ".config/pavucontrol.ini",
+        ".config/sway/config",
+        ".config/sway/wallpaper.conf",
+        ".config/swayosd/config.toml",
+        ".config/Thunar/accels.scm",
+        ".config/Thunar/uca.xml",
+        ".config/waybar/config",
+        ".config/waybar/style.css",
+        ".config/xarchiver/xarchiverrc",
+        ".config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml",
+        ".config/yad.conf"
+      ],
+      "links": [
+        { "path": ".themes/Orchis-Orange", "target": "/usr/share/themes/Orchis-Orange" },
+        { "path": ".themes/Orchis-Orange-Compact", "target": "/usr/share/themes/Orchis-Orange-Compact" },
+        { "path": ".themes/Orchis-Orange-Dark", "target": "/usr/share/themes/Orchis-Orange-Dark" },
+        { "path": ".themes/Orchis-Orange-Dark-Compact", "target": "/usr/share/themes/Orchis-Orange-Dark-Compact" },
+        { "path": ".themes/Orchis-Orange-Light", "target": "/usr/share/themes/Orchis-Orange-Light" },
+        { "path": ".themes/Orchis-Orange-Light-Compact", "target": "/usr/share/themes/Orchis-Orange-Light-Compact" }
+      ],
+      "clean": []
+    },
+    "injectIntoLiveUser": [],
+    "extraExcludes": [
+      "/home/*/.mozilla",
+      "/home/*/.cache",
+      "/home/*/Plantillas",
+      "/home/*/.local/share/Trash"
+    ],
+    "cleanupHome": [
+      ".local/share/recently-used.xbel"
+    ],
+    "cleanupRoot": [
+      "/var/log/*",
+      "/var/cache/apt/archives/*.deb",
+      "/var/tmp/*",
+      "/tmp/*"
+    ]
+  }
+}
