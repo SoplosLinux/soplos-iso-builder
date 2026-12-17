@@ -54,6 +54,7 @@
     { codename: "boro", name: "Soplos Linux Boro", desktop: "GNOME" },
     { codename: "tyron", name: "Soplos Linux Tyron", desktop: "Xfce" },
     { codename: "tyson", name: "Soplos Linux Tyson", desktop: "Plasma" },
+    { codename: "sway", name: "Soplos Linux Sway", desktop: "Sway" },
   ];
   const COMPRESSIONS = ["xz", "zstd", "gzip", "lz4"];
 

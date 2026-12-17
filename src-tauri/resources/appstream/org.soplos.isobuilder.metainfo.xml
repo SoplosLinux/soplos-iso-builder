@@ -160,6 +160,28 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-2" date="2026-12-17">
+      <description>
+        <p>Official Soplos Linux Sway edition support.</p>
+        <p xml:lang="es">Soporte para la edición oficial Soplos Linux Sway.</p>
+        <p xml:lang="fr">Prise en charge de l’édition officielle Soplos Linux Sway.</p>
+        <p xml:lang="pt">Suporte para a edição oficial Soplos Linux Sway.</p>
+        <p xml:lang="de">Unterstützung für die offizielle Edition Soplos Linux Sway.</p>
+        <p xml:lang="it">Supporto per l’edizione ufficiale Soplos Linux Sway.</p>
+        <p xml:lang="ro">Suport pentru ediția oficială Soplos Linux Sway.</p>
+        <p xml:lang="ru">Поддержка официального выпуска Soplos Linux Sway.</p>
+        <ul>
+          <li>Added: Soplos Linux Sway as an official edition in My ISOs.</li>
+          <li xml:lang="es">Añadido: Soplos Linux Sway como edición oficial en Mis ISOs.</li>
+          <li xml:lang="fr">Ajouté : Soplos Linux Sway comme édition officielle dans Mes ISO.</li>
+          <li xml:lang="pt">Adicionado: Soplos Linux Sway como edição oficial em Minhas ISOs.</li>
+          <li xml:lang="de">Neu: Soplos Linux Sway als offizielle Edition unter Meine ISOs.</li>
+          <li xml:lang="it">Aggiunto: Soplos Linux Sway come edizione ufficiale in Le mie ISO.</li>
+          <li xml:lang="ro">Adăugat: Soplos Linux Sway ca ediție oficială în ISO-urile mele.</li>
+          <li xml:lang="ru">Добавлено: Soplos Linux Sway как официальный выпуск в «Моих ISO».</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-1" date="2026-12-10">
       <description>
         <p>Information of the program for software centers and soplos.org.</p>

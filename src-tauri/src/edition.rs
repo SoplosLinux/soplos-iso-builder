@@ -362,6 +362,7 @@ const BUILT_IN: &[(&str, &str)] = &[
     ("boro", include_str!("../resources/editions/boro.json")),
     ("tyron", include_str!("../resources/editions/tyron.json")),
     ("tyson", include_str!("../resources/editions/tyson.json")),
+    ("sway", include_str!("../resources/editions/sway.json")),
 ];
 
 fn parse(text: &str) -> Option<Edition> {
@@ -369,7 +370,7 @@ fn parse(text: &str) -> Option<Edition> {
 }
 
 /// The editions of the Soplos family: nobody can make another one with these names.
-const RESERVED: [&str; 3] = ["boro", "tyron", "tyson"];
+const RESERVED: [&str; 4] = ["boro", "tyron", "tyson", "sway"];
 
 /// Whether an edition is one of the family's, whose identity files come in the
 /// package `soplos-release` of its repository.
@@ -515,7 +516,7 @@ mod tests {
             assert_eq!(e.iso.volume_id, "soplos-linux-live");
             assert_eq!(e.live_user, "liveuser");
         }
-        assert_eq!(list().iter().map(|e| e.codename.as_str()).collect::<Vec<_>>()[..3], ["boro", "tyron", "tyson"]);
+        assert_eq!(list().iter().map(|e| e.codename.as_str()).collect::<Vec<_>>()[..4], ["boro", "tyron", "tyson", "sway"]);
     }
 
     #[test]
@@ -732,9 +733,9 @@ mod tests {
     }
 
     #[test]
-    fn only_the_three_of_the_family_are_official() {
-        assert!(is_official("boro") && is_official("tyron") && is_official("tyson"));
-        assert!(!is_official("sway") && !is_official(""));
+    fn only_the_four_of_the_family_are_official() {
+        assert!(is_official("boro") && is_official("tyron") && is_official("tyson") && is_official("sway"));
+        assert!(!is_official("niri") && !is_official(""));
     }
 
     #[test]
@@ -747,7 +748,7 @@ mod tests {
 
     #[test]
     fn the_names_of_the_family_cannot_be_taken() {
-        for reserved in ["boro", "tyron", "tyson"] {
+        for reserved in ["boro", "tyron", "tyson", "sway"] {
             let edition = new_edition("Soplos Linux Otra", reserved).build();
             assert!(create_user_edition(&edition).unwrap_err().contains("already in use"), "{reserved}");
         }

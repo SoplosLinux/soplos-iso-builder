@@ -403,21 +403,21 @@ mod tests {
 
     #[test]
     fn an_edition_of_the_community_is_not_failed_for_the_identity_of_its_base() {
-        let sway = edition::NewEdition {
-            name: "Soplos Linux Sway".into(),
-            codename: "sway".into(),
+        let i3 = edition::NewEdition {
+            name: "Soplos Linux i3".into(),
+            codename: "i3".into(),
             version: "2026.12".into(),
-            desktop_id: "sway".into(),
+            desktop_id: "i3".into(),
             display_manager: "lightdm".into(),
         }
         .build();
-        let list = checks(&sway, "k", None, None);
+        let list = checks(&i3, "k", None, None);
         let ids: Vec<&str> = list.iter().map(|c| c.id.as_str()).collect();
         // It has its own checks, and not the ones that ask the system to be the edition.
         assert!(ids.contains(&"identityDraft") && ids.contains(&"lsbDraft"));
         assert!(!ids.contains(&"identity") && !ids.contains(&"lsb"));
         assert!(list.iter().filter(|c| c.id.ends_with("Draft")).all(|c| c.state != "fail"));
-        // The three of the family keep asking.
+        // The four of the family keep asking.
         let tyron = checks(&edition::load("tyron").unwrap(), "k", None, None);
         assert!(tyron.iter().any(|c| c.id == "identity") && tyron.iter().any(|c| c.id == "lsb"));
         assert!(!tyron.iter().any(|c| c.id.ends_with("Draft")));

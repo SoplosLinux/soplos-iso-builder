@@ -2,6 +2,14 @@
 
 All notable changes to Soplos ISO Builder are documented in this file.
 
+## [3.0.0-2] - 2026-12-17
+
+### Added
+
+- Official `sway` edition (`Soplos Linux Sway`) in "My ISOs", with `greetd` display manager,
+  Sway/Waybar/Fuzzel/Mako/SwayOSD/Thunar skel sync rules, Orchis-Orange theme links, and
+  built-in identity/inspect/build support.
+
 ## [3.0.0-1] - 2026-12-10
 
 ### Added

@@ -13,7 +13,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 /// The editions of this section.
-pub const OFFICIAL: [&str; 3] = ["boro", "tyron", "tyson"];
+pub const OFFICIAL: [&str; 4] = ["boro", "tyron", "tyson", "sway"];
 
 /// Compressions mksquashfs knows and the user can choose.
 pub const COMPRESSIONS: [&str; 4] = ["xz", "zstd", "gzip", "lz4"];
@@ -204,7 +204,7 @@ pub fn defaults(codename: &str) -> Option<OfficialConfig> {
             ];
             (ex, clean)
         }
-        "tyron" | "tyson" => {
+        "tyron" | "tyson" | "sway" => {
             let mut ex = strings(&SHARED_EXCLUDES);
             if codename == "tyson" {
                 ex.extend(strings(&["/var/lib/tpm2-tss/*", "/var/lib/systemd/coredump/*"]));
@@ -217,6 +217,14 @@ pub fn defaults(codename: &str) -> Option<OfficialConfig> {
                 vec![
                     format!("{home}/.local/share/recently-used.xbel"),
                     format!("{home}/.local/share/xfce4/clipman"),
+                    "/var/log/*".into(),
+                    "/var/cache/apt/archives/*.deb".into(),
+                    "/var/tmp/*".into(),
+                    "/tmp/*".into(),
+                ]
+            } else if codename == "sway" {
+                vec![
+                    format!("{home}/.local/share/recently-used.xbel"),
                     "/var/log/*".into(),
                     "/var/cache/apt/archives/*.deb".into(),
                     "/var/tmp/*".into(),
@@ -515,7 +523,8 @@ mod tests {
         assert!(!sync.clean.is_empty());
         assert!(tyron.excludes.contains(&"/home/*/Plantillas".to_string()));
         assert!(defaults("tyson").unwrap().excludes.contains(&"/var/lib/tpm2-tss/*".to_string()));
-        assert!(defaults("sway").is_none());
+        assert!(defaults("sway").is_some());
+        assert!(defaults("niri").is_none());
     }
 
     /// Every rule of the scripts of `iso_scripts` is in the defaults, and the only ones added
@@ -563,7 +572,7 @@ mod tests {
             c
         };
         for bad in [
-            |c: &mut OfficialConfig| c.codename = "sway".into(),
+            |c: &mut OfficialConfig| c.codename = "niri".into(),
             |c: &mut OfficialConfig| c.version = "2027 01".into(),
             |c: &mut OfficialConfig| c.version = String::new(),
             |c: &mut OfficialConfig| c.iso_name = "../x-{version}.iso".into(),
