@@ -402,7 +402,9 @@ pub(crate) fn dconf_to_skel(ctx: &Ctx, desktop_user: &str) -> Result<(), String>
         return Err(format!("{skel_file} was not made"));
     }
     ctx.remove(tmp)?;
-    ctx.note("Dash to Panel must be installed under /usr/share/gnome-shell/extensions");
+    if dump.contains("dash-to-panel") {
+        ctx.note("Dash to Panel must be installed under /usr/share/gnome-shell/extensions");
+    }
     Ok(())
 }
 

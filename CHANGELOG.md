@@ -2,6 +2,16 @@
 
 All notable changes to Soplos ISO Builder are documented in this file.
 
+## [3.0.0-4] - 2026-12-20
+
+### Fixed
+
+- The Sway edition saves the settings kept in dconf (icon theme, GTK theme, cursor and font) for
+  new users the way the Boro edition does: they are dumped from the user, what belongs to the
+  machine is taken out and they are compiled to `/etc/skel`. It is part of saving the desktop
+  settings, so it also works with settings saved before. It replaces the change of 3.0.0-3,
+  which copied the file of dconf as it was and did not reach a list already saved.
+
 ## [3.0.0-3] - 2026-12-20
 
 ### Fixed

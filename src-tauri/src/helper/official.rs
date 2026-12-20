@@ -34,6 +34,13 @@ pub fn build(ctx: &Ctx, c: &OfficialConfig) -> Result<(), String> {
         let home = steps::home_of(&c.skel_user).unwrap_or_else(|| format!("/home/{}", c.skel_user));
         steps::sync_skel(ctx, &c.skel_sync(true), &c.skel_user, &home, "/etc/skel")?;
     }
+    // Sway keeps the icons, the theme, the cursor and the font in dconf. They are saved the way of
+    // Boro (dumped, what belongs to this machine taken out, compiled), after the files, so the
+    // compiled file is the one that stays.
+    if c.codename == "sway" && c.files_to_skel {
+        ctx.check_cancelled()?;
+        steps::dconf_to_skel(ctx, &c.skel_user)?;
+    }
     if c.make_initrd {
         ctx.check_cancelled()?;
         begin(ctx, "initrd");
@@ -240,6 +247,18 @@ mod tests {
         c.make_initrd = false;
         let lines = record(&c);
         assert!(!lines.iter().filter(|l| !l.starts_with("# ")).any(|l| l.contains("dracut") || l.contains(&format!("{TREE_DIR}/boot"))));
+    }
+
+    #[test]
+    fn sway_saves_the_dconf_of_the_user_like_boro_after_its_files() {
+        let mut sway = config("sway");
+        let lines = record(&sway);
+        let compile = lines.iter().position(|l| l.starts_with("$ dconf compile /etc/skel/.config/dconf/user")).expect("dconf is compiled");
+        let last_file = lines.iter().rposition(|l| l.starts_with("$ cp -a --no-preserve=ownership /home/liveuser/")).expect("files are copied");
+        assert!(compile > last_file);
+        assert!(lines.iter().any(|l| l == "$ runuser -u liveuser -- env HOME=/home/liveuser dconf dump /"));
+        sway.files_to_skel = false;
+        assert!(!record(&sway).iter().any(|l| l.contains("dconf")));
     }
 
     #[test]

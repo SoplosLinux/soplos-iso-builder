@@ -160,6 +160,18 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-4" date="2026-12-20">
+      <description>
+        <p>Sway ISOs keep the icons, theme, cursor and font of the live user for new users.</p>
+        <p xml:lang="es">Las ISO de Sway conservan para los usuarios nuevos los iconos, el tema, el cursor y la fuente del usuario live.</p>
+        <p xml:lang="fr">Les ISO Sway conservent pour les nouveaux utilisateurs les icônes, le thème, le curseur et la police de l’utilisateur live.</p>
+        <p xml:lang="pt">As ISOs do Sway mantêm para os novos utilizadores os ícones, o tema, o cursor e a fonte do utilizador live.</p>
+        <p xml:lang="de">Sway-ISOs behalten für neue Benutzer die Symbole, das Thema, den Zeiger und die Schrift des Live-Benutzers.</p>
+        <p xml:lang="it">Le ISO di Sway mantengono per i nuovi utenti icone, tema, cursore e carattere dell’utente live.</p>
+        <p xml:lang="ro">ISO-urile Sway păstrează pentru utilizatorii noi pictogramele, tema, cursorul și fontul utilizatorului live.</p>
+        <p xml:lang="ru">Образы Sway сохраняют для новых пользователей значки, тему, курсор и шрифт пользователя live.</p>
+      </description>
+    </release>
     <release version="3.0.0-3" date="2026-12-20">
       <description>
         <p>Sway ISOs now keep the icons, theme, cursor and font for new users.</p>
