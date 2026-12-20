@@ -2,6 +2,14 @@
 
 All notable changes to Soplos ISO Builder are documented in this file.
 
+## [3.0.0-3] - 2026-12-20
+
+### Fixed
+
+- The Sway edition did not take the settings kept in dconf (icon theme, GTK theme, cursor and
+  font) from the home of the user to `/etc/skel`, so a new user of the installed system did not
+  get them. `.config/dconf/user` is now one of the files of the Sway edition.
+
 ## [3.0.0-2] - 2026-12-17
 
 ### Added

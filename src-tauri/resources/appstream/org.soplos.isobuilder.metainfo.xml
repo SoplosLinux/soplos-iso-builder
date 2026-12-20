@@ -160,6 +160,28 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-3" date="2026-12-20">
+      <description>
+        <p>Sway ISOs now keep the icons, theme, cursor and font for new users.</p>
+        <p xml:lang="es">Las ISO de Sway conservan ahora los iconos, el tema, el cursor y la fuente para los usuarios nuevos.</p>
+        <p xml:lang="fr">Les ISO Sway conservent désormais les icônes, le thème, le curseur et la police pour les nouveaux utilisateurs.</p>
+        <p xml:lang="pt">As ISOs do Sway passam a manter os ícones, o tema, o cursor e a fonte para os novos utilizadores.</p>
+        <p xml:lang="de">Sway-ISOs behalten jetzt Symbole, Thema, Zeiger und Schrift für neue Benutzer.</p>
+        <p xml:lang="it">Le ISO di Sway ora mantengono icone, tema, cursore e carattere per i nuovi utenti.</p>
+        <p xml:lang="ro">ISO-urile Sway păstrează acum pictogramele, tema, cursorul și fontul pentru utilizatorii noi.</p>
+        <p xml:lang="ru">Образы Sway теперь сохраняют значки, тему, курсор и шрифт для новых пользователей.</p>
+        <ul>
+          <li>Fixed: the Sway edition copies the dconf settings of the user to /etc/skel.</li>
+          <li xml:lang="es">Corregido: la edición Sway copia los ajustes de dconf del usuario a /etc/skel.</li>
+          <li xml:lang="fr">Corrigé : l’édition Sway copie les réglages dconf de l’utilisateur dans /etc/skel.</li>
+          <li xml:lang="pt">Corrigido: a edição Sway copia as definições dconf do utilizador para /etc/skel.</li>
+          <li xml:lang="de">Behoben: Die Sway-Edition kopiert die dconf-Einstellungen des Benutzers nach /etc/skel.</li>
+          <li xml:lang="it">Risolto: l’edizione Sway copia le impostazioni dconf dell’utente in /etc/skel.</li>
+          <li xml:lang="ro">Remediat: ediția Sway copiază setările dconf ale utilizatorului în /etc/skel.</li>
+          <li xml:lang="ru">Исправлено: выпуск Sway копирует настройки dconf пользователя в /etc/skel.</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-2" date="2026-12-17">
       <description>
         <p>Official Soplos Linux Sway edition support.</p>

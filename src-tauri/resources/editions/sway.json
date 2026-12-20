@@ -30,6 +30,7 @@
         ".zshrc",
         ".config/autostart/org.soplos.welcome.desktop",
         ".config/autostart/vmware-user.desktop",
+        ".config/dconf/user",
         ".config/fastfetch/config.jsonc",
         ".config/fuzzel/fuzzel.ini",
         ".config/gtk-3.0/gtk.css",
