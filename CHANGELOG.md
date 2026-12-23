@@ -2,6 +2,17 @@
 
 All notable changes to Soplos ISO Builder are documented in this file.
 
+## [3.0.0-5] - 2026-12-23
+
+### Fixed
+
+- The ISOs of the four official editions carried traces of the live user: the Firefox profile
+  (history, cookies and open tabs), which is now in `~/.config/mozilla` and not in `~/.mozilla`,
+  the recent files, drafts and session of the GNOME text editor, and histories of other programs,
+  also of root. They are left out of the copy.
+- Rules added by a new version now reach the settings saved in "My ISOs". They are added once, at
+  the end of the list of what is left out; a rule taken out afterwards stays out.
+
 ## [3.0.0-4] - 2026-12-20
 
 ### Fixed

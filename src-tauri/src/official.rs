@@ -72,6 +72,9 @@ pub struct OfficialConfig {
     /// are the ones of the machine with the version of this ISO in them (`with_version`).
     #[serde(default)]
     pub identity: BTreeMap<String, String>,
+    /// The rules the program has added to `excludes` (see `with_new_rules`).
+    #[serde(default)]
+    pub rules_version: u32,
 }
 
 /// The rules of rsync the three scripts share.
@@ -116,6 +119,71 @@ const SHARED_TAIL: [&str; 9] = [
 /// ISOs left in the home by earlier builds, and the settings of the builder itself.
 const BUILDER_EXCLUDES: [&str; 2] = ["/home/*/*.iso", "/home/*/.config/soplos-iso-builder"];
 
+/// The traces of whoever used the machine: browsing, recent files and histories, of every user, of
+/// root and of the skel. The scripts knew `.mozilla`, but Firefox keeps its profile in
+/// `.config/mozilla` now, and the text editor of GNOME has its own list of recent files. None of
+/// them is a setting of the desktop.
+const LEFTOVERS: [&str; 36] = [
+    "/home/*/.mozilla",
+    "/home/*/.config/mozilla",
+    "/home/*/.local/share/recently-used.xbel*",
+    "/home/*/.local/share/RecentDocuments",
+    "/home/*/.local/share/org.gnome.TextEditor",
+    "/home/*/.local/share/gnome-shell/session-active-history.json",
+    "/home/*/.local/share/ark/ark_recentfiles",
+    "/home/*/.local/share/gwenview/recentfolders",
+    "/home/*/.local/share/fish/fish_history",
+    "/home/*/.local/share/nano/search_history",
+    "/home/*/.local/state/lesshst",
+    "/home/*/.bash_history*",
+    "/home/*/.zsh_history",
+    "/home/*/.python_history",
+    "/home/*/.lesshst",
+    "/home/*/.viminfo",
+    "/home/*/.wget-hsts",
+    "/home/*/.ssh/agent",
+    "/home/*/.Xauthority",
+    "/root/.mozilla",
+    "/root/.config/mozilla",
+    "/root/.local/share/recently-used.xbel*",
+    "/root/.local/share/nano/search_history",
+    "/root/.local/share/Trash",
+    "/root/.local/state/lesshst",
+    "/root/.bash_history*",
+    "/root/.zsh_history",
+    "/root/.python_history",
+    "/root/.lesshst",
+    "/root/.viminfo",
+    "/root/.wget-hsts",
+    "/root/.ssh/agent",
+    "/root/.Xauthority",
+    "/root/.xsession-errors*",
+    "/etc/skel/.config/mozilla",
+    "/etc/skel/.local/share/gnome-shell/session-active-history.json",
+];
+
+/// Raised when `LEFTOVERS` grows: settings saved with a lower number take the new rules once.
+const RULES_VERSION: u32 = 1;
+
+/// Settings saved by an earlier version keep their own lists, so new rules never reached them.
+/// They are added once, at the end of the list, where the user sees them; one that the user takes
+/// out later and saves is not added again.
+fn with_new_rules(mut config: OfficialConfig) -> OfficialConfig {
+    if config.rules_version < RULES_VERSION {
+        add_leftovers(&mut config.excludes);
+        config.rules_version = RULES_VERSION;
+    }
+    config
+}
+
+fn add_leftovers(excludes: &mut Vec<String>) {
+    for rule in LEFTOVERS {
+        if !excludes.iter().any(|r| r == rule) {
+            excludes.push(rule.to_string());
+        }
+    }
+}
+
 fn strings(list: &[&str]) -> Vec<String> {
     list.iter().map(|s| s.to_string()).collect()
 }
@@ -133,7 +201,7 @@ fn system_version() -> String {
 /// The settings of the scripts of an edition.
 pub fn defaults(codename: &str) -> Option<OfficialConfig> {
     let home = "/home/liveuser";
-    let (excludes, cleanup): (Vec<String>, Vec<String>) = match codename {
+    let (mut excludes, cleanup): (Vec<String>, Vec<String>) = match codename {
         "boro" => {
             let mut ex = strings(&[
                 "/.distro/*",
@@ -250,6 +318,7 @@ pub fn defaults(codename: &str) -> Option<OfficialConfig> {
         }
         _ => return None,
     };
+    add_leftovers(&mut excludes);
     let boro = codename == "boro";
     // The lists of files of Tyron and Tyson are the ones of their data files, taken from the
     // skels of their machines.
@@ -280,6 +349,7 @@ pub fn defaults(codename: &str) -> Option<OfficialConfig> {
         compression: "xz".into(),
         release_date: String::new(),
         identity: BTreeMap::new(),
+        rules_version: RULES_VERSION,
     })
 }
 
@@ -424,7 +494,7 @@ pub fn load(codename: &str) -> Option<OfficialConfig> {
         .and_then(|dir| std::fs::read_to_string(dir.join(format!("{codename}.json"))).ok())
         .and_then(|text| serde_json::from_str::<OfficialConfig>(&text).ok())
         .filter(|c| c.codename == codename);
-    saved.map(forget_unchanged_identity).or_else(|| defaults(codename))
+    saved.map(forget_unchanged_identity).map(with_new_rules).or_else(|| defaults(codename))
 }
 
 /// A file of identity kept as the user's but with the same text the machine has (it was only
@@ -527,8 +597,86 @@ mod tests {
         assert!(defaults("niri").is_none());
     }
 
+    /// Settings saved before the rules of the leftovers existed get them once, and a rule the user
+    /// takes out afterwards stays out.
+    #[test]
+    fn saved_settings_get_the_new_rules_once() {
+        for codename in OFFICIAL {
+            let mut old = serde_json::to_value(defaults(codename).unwrap()).unwrap();
+            old.as_object_mut().unwrap().remove("rulesVersion");
+            old["excludes"] = serde_json::json!(["/home/*/Mine", "/home/*/.mozilla"]);
+            let mut c = with_new_rules(serde_json::from_value(old).unwrap());
+            assert_eq!(c.excludes[0], "/home/*/Mine");
+            for rule in LEFTOVERS {
+                assert_eq!(c.excludes.iter().filter(|r| *r == rule).count(), 1, "{codename}: {rule}");
+            }
+            c.check().unwrap();
+            c.excludes.retain(|r| r != "/home/*/.config/mozilla");
+            assert_eq!(with_new_rules(c.clone()), c);
+        }
+    }
+
+    /// The rules as rsync applies them, on files the ISOs of 2027.01 had, and on settings of the
+    /// desktop that must stay.
+    #[test]
+    fn rsync_leaves_the_leftovers_out_and_keeps_the_settings() {
+        if std::process::Command::new("rsync").arg("--version").output().is_err() {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("soplos-leftovers-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let out = [
+            "home/liveuser/.config/mozilla/firefox/x.default-release/places.sqlite",
+            "home/liveuser/.mozilla/firefox/x/cookies.sqlite",
+            "home/liveuser/.local/share/recently-used.xbel",
+            "home/liveuser/.local/share/recently-used.xbel.51O152",
+            "home/liveuser/.local/share/org.gnome.TextEditor/recently-used.xbel",
+            "home/liveuser/.local/share/org.gnome.TextEditor/drafts/1182df5e",
+            "home/liveuser/.local/share/gnome-shell/session-active-history.json",
+            "home/liveuser/.local/share/fish/fish_history",
+            "home/liveuser/.bash_history-03973.tmp",
+            "root/.local/share/recently-used.xbel",
+            "root/.local/share/Trash/files/Next",
+            "etc/skel/.local/share/gnome-shell/session-active-history.json",
+        ];
+        let stays = [
+            "home/liveuser/.config/dconf/user",
+            "home/liveuser/.config/sway/config",
+            "home/liveuser/.config/kdeglobals",
+            "home/liveuser/.config/fish/config.fish",
+            "home/liveuser/.local/share/gnome-shell/extensions/a/extension.js",
+            "home/liveuser/.local/share/keyrings/login.keyring",
+            "home/liveuser/.bashrc",
+            "root/.bashrc",
+            "etc/skel/.config/dconf/user",
+        ];
+        for path in out.iter().chain(&stays) {
+            let file = root.join("from").join(path);
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, "x").unwrap();
+        }
+        for codename in OFFICIAL {
+            let to = root.join(codename);
+            let ok = std::process::Command::new("rsync")
+                .args(["-a", "--delete-excluded"])
+                .arg(format!("{}/", root.join("from").display()))
+                .arg(&to)
+                .args(defaults(codename).unwrap().excludes.iter().map(|r| format!("--exclude={r}")))
+                .status()
+                .unwrap();
+            assert!(ok.success());
+            for path in out {
+                assert!(!to.join(path).exists(), "{codename}: {path} is in the copy");
+            }
+            for path in stays {
+                assert!(to.join(path).exists(), "{codename}: {path} is not in the copy");
+            }
+        }
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
     /// Every rule of the scripts of `iso_scripts` is in the defaults, and the only ones added
-    /// are the two of the builder.
+    /// are the two of the builder and the ones of the leftovers.
     #[test]
     fn the_excludes_match_the_scripts_when_they_are_there() {
         for (codename, script) in [
@@ -543,7 +691,7 @@ mod tests {
                 .map(|l| l.split('"').next().unwrap_or("").to_string())
                 .collect();
             let mut mine = defaults(codename).unwrap().excludes;
-            mine.retain(|r| !BUILDER_EXCLUDES.contains(&r.as_str()));
+            mine.retain(|r| from_script.contains(r) || !BUILDER_EXCLUDES.contains(&r.as_str()) && !LEFTOVERS.contains(&r.as_str()));
             let (mut a, mut b) = (from_script.clone(), mine.clone());
             a.sort();
             b.sort();

@@ -160,6 +160,18 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-5" date="2026-12-23">
+      <description>
+        <p>The ISOs no longer carry the browsing history, the recent files or other traces of the live user.</p>
+        <p xml:lang="es">Las ISO ya no llevan el historial de navegación, los archivos recientes ni otros restos del usuario live.</p>
+        <p xml:lang="fr">Les ISO ne contiennent plus l’historique de navigation, les fichiers récents ni d’autres traces de l’utilisateur live.</p>
+        <p xml:lang="pt">As ISOs já não levam o histórico de navegação, os ficheiros recentes nem outros restos do utilizador live.</p>
+        <p xml:lang="de">Die ISOs enthalten keinen Browserverlauf, keine zuletzt verwendeten Dateien und keine anderen Spuren des Live-Benutzers mehr.</p>
+        <p xml:lang="it">Le ISO non contengono più la cronologia di navigazione, i file recenti né altre tracce dell’utente live.</p>
+        <p xml:lang="ro">ISO-urile nu mai conțin istoricul de navigare, fișierele recente sau alte urme ale utilizatorului live.</p>
+        <p xml:lang="ru">Образы больше не содержат историю браузера, недавние файлы и другие следы пользователя live.</p>
+      </description>
+    </release>
     <release version="3.0.0-4" date="2026-12-20">
       <description>
         <p>Sway ISOs keep the icons, theme, cursor and font of the live user for new users.</p>

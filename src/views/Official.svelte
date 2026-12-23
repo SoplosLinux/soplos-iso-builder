@@ -39,6 +39,7 @@
     compression: string;
     releaseDate: string;
     identity: Record<string, string>;
+    rulesVersion: number;
   }
   interface SystemFile {
     path: string;
