@@ -182,6 +182,34 @@ fn is_orchis_link(line: &str) -> bool {
     line.trim().starts_with(".themes/Orchis-Orange")
 }
 
+/// The files that describe the screens of this machine: of GNOME, and of Plasma, its login screen
+/// included. The ISO starts on any hardware, so they stay out of the copy; the machine keeps them.
+const MONITORS: [&str; 6] = [
+    "/home/*/.config/monitors.xml",
+    "/home/*/.config/monitors.xml~",
+    "/home/*/.config/kwinoutputconfig.json",
+    "/home/*/.local/share/kscreen",
+    "/root/.config/kwinoutputconfig.json",
+    "/var/lib/plasmalogin/.config/kwinoutputconfig.json",
+];
+
+/// The files of the live user that have names of monitors among other settings: only the names are
+/// taken out, and only in the copy. The rest of each file stays as the user has it.
+pub(crate) fn monitor_names() -> [crate::edition::SkelClean; 2] {
+    [
+        crate::edition::SkelClean {
+            path: ".local/state/dolphinstaterc".into(),
+            drop_lines_containing: vec!["Virtual-".into()],
+            drop_property_blocks: Vec::new(),
+        },
+        crate::edition::SkelClean {
+            path: ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml".into(),
+            drop_lines_containing: Vec::new(),
+            drop_property_blocks: vec!["monitor".into()],
+        },
+    ]
+}
+
 /// The launcher `helpers.rc` names as the default terminal: without it Xfce and Thunar find none.
 const XFCE_TERMINAL: &str = ".local/share/xfce4/helpers/custom-TerminalEmulator.desktop";
 
@@ -212,8 +240,8 @@ pub(crate) fn new_skel_files(codename: &str) -> &'static [&'static str] {
 
 /// Raised when the program has new rules: settings saved with a lower number take them once.
 /// 1: `LEFTOVERS`. 2: `RETIRED`, `new_skel_files` and the list of files of Boro. 3: the links to
-/// the Soplos themes instead of the ones to Orchis.
-const RULES_VERSION: u32 = 3;
+/// the Soplos themes instead of the ones to Orchis. 4: `MONITORS`.
+const RULES_VERSION: u32 = 4;
 
 /// Settings saved by an earlier version keep their own lists, so new rules never reached them.
 /// They are added once, at the end of the list, where the user sees them; one that the user takes
@@ -234,6 +262,9 @@ fn with_new_rules(mut config: OfficialConfig) -> OfficialConfig {
         add_missing(&mut config.excludes, ORCHIS_LINKS.iter().map(|r| r.to_string()));
         config.skel_links.retain(|l| !is_orchis_link(l));
         add_missing(&mut config.skel_links, defaults(&config.codename).map(|c| c.skel_links).unwrap_or_default());
+    }
+    if config.rules_version < 4 {
+        add_missing(&mut config.excludes, strings(&MONITORS));
     }
     config.rules_version = config.rules_version.max(RULES_VERSION);
     config
@@ -388,6 +419,7 @@ pub fn defaults(codename: &str) -> Option<OfficialConfig> {
     add_leftovers(&mut excludes);
     add_missing(&mut excludes, retired_rules());
     add_missing(&mut excludes, ORCHIS_LINKS.iter().map(|r| r.to_string()));
+    add_missing(&mut excludes, strings(&MONITORS));
     let boro = codename == "boro";
     // The lists of files of Tyron and Tyson are the ones of their data files, taken from the
     // skels of their machines.
@@ -749,6 +781,26 @@ mod tests {
         }
     }
 
+    /// The files of the monitors reach the lists already saved once, without repeating the one the
+    /// user had written by hand; one taken out afterwards is not added again.
+    #[test]
+    fn saved_settings_leave_the_monitors_out_once() {
+        for codename in OFFICIAL {
+            let mut old = defaults(codename).unwrap();
+            old.rules_version = 3;
+            old.excludes = vec!["/home/*/Mine".into(), "/home/*/.config/monitors.xml".into()];
+            let mut c = with_new_rules(old);
+            assert_eq!(c.excludes[0], "/home/*/Mine");
+            for rule in MONITORS {
+                assert_eq!(c.excludes.iter().filter(|r| *r == rule).count(), 1, "{codename}: {rule}");
+                assert!(defaults(codename).unwrap().excludes.contains(&rule.to_string()), "{codename}: {rule}");
+            }
+            c.check().unwrap();
+            c.excludes.pop();
+            assert_eq!(with_new_rules(c.clone()), c);
+        }
+    }
+
     /// The rules as rsync applies them, on files the ISOs of 2027.01 had, and on settings of the
     /// desktop that must stay.
     #[test]
@@ -775,11 +827,20 @@ mod tests {
             "etc/skel/.config/ghostty/config.ghostty",
             "home/liveuser/.themes/Orchis-Orange-Dark-Compact",
             "etc/skel/.themes/Orchis-Orange",
+            "home/liveuser/.config/monitors.xml",
+            "home/liveuser/.config/kwinoutputconfig.json",
+            "home/liveuser/.local/share/kscreen/outputs/cca5b2c6",
+            "root/.config/kwinoutputconfig.json",
+            "var/lib/plasmalogin/.config/kwinoutputconfig.json",
         ];
         let stays = [
             "home/liveuser/.config/dconf/user",
             "home/liveuser/.config/sway/config",
             "home/liveuser/.config/kdeglobals",
+            "home/liveuser/.config/kwinrc",
+            "home/liveuser/.local/state/dolphinstaterc",
+            "home/liveuser/.config/xfce4/xfconf/xfce-perchannel-xml/displays.xml",
+            "var/lib/plasmalogin/.config/kwinrc",
             "home/liveuser/.local/share/gnome-shell/extensions/a/extension.js",
             "home/liveuser/.local/share/keyrings/login.keyring",
             "home/liveuser/.bashrc",
@@ -813,7 +874,7 @@ mod tests {
     }
 
     /// Every rule of the scripts of `iso_scripts` is in the defaults, and the only ones added
-    /// are the two of the builder and the ones of the leftovers.
+    /// are the two of the builder, the ones of the leftovers and the ones of the monitors.
     #[test]
     fn the_excludes_match_the_scripts_when_they_are_there() {
         for (codename, script) in [
@@ -828,7 +889,7 @@ mod tests {
                 .map(|l| l.split('"').next().unwrap_or("").to_string())
                 .collect();
             let mut mine = defaults(codename).unwrap().excludes;
-            mine.retain(|r| from_script.contains(r) || !BUILDER_EXCLUDES.contains(&r.as_str()) && !LEFTOVERS.contains(&r.as_str()) && !retired_rules().contains(r) && !ORCHIS_LINKS.contains(&r.as_str()));
+            mine.retain(|r| from_script.contains(r) || !BUILDER_EXCLUDES.contains(&r.as_str()) && !LEFTOVERS.contains(&r.as_str()) && !retired_rules().contains(r) && !ORCHIS_LINKS.contains(&r.as_str()) && !MONITORS.contains(&r.as_str()));
             let (mut a, mut b) = (from_script.clone(), mine.clone());
             a.sort();
             b.sort();

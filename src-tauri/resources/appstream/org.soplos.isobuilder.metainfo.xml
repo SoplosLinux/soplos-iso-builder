@@ -160,6 +160,18 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-7" date="2026-12-23">
+      <description>
+        <p>The ISOs no longer carry the monitors of the machine they were made on: the live session uses the ones of each computer.</p>
+        <p xml:lang="es">Las ISO ya no llevan los monitores de la máquina en la que se crearon: la sesión live usa los de cada equipo.</p>
+        <p xml:lang="fr">Les ISO ne contiennent plus les moniteurs de la machine où elles ont été créées : la session live utilise ceux de chaque ordinateur.</p>
+        <p xml:lang="pt">As ISOs já não levam os monitores da máquina em que foram criadas: a sessão live usa os de cada computador.</p>
+        <p xml:lang="de">Die ISOs enthalten nicht mehr die Monitore des Rechners, auf dem sie erstellt wurden: Die Live-Sitzung verwendet die des jeweiligen Computers.</p>
+        <p xml:lang="it">Le ISO non contengono più i monitor della macchina su cui sono state create: la sessione live usa quelli di ogni computer.</p>
+        <p xml:lang="ro">ISO-urile nu mai conțin monitoarele mașinii pe care au fost create: sesiunea live le folosește pe cele ale fiecărui calculator.</p>
+        <p xml:lang="ru">Образы больше не содержат мониторы машины, на которой они созданы: сеанс live использует мониторы каждого компьютера.</p>
+      </description>
+    </release>
     <release version="3.0.0-6" date="2026-12-23">
       <description>
         <p>Installed systems of the four editions get the settings of the live user: default programs, icons, theme and terminal.</p>

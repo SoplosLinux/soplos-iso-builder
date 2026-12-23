@@ -94,6 +94,10 @@ fn copy(ctx: &Ctx, c: &OfficialConfig, kernel: &str) -> Result<(), String> {
         steps::remove_pattern(ctx, &format!("{WORK_DIR}{path}"))?;
     }
 
+    // The live session carries no monitor of this machine: the files that describe them are in the
+    // rules of rsync, and these have only a line or a block with their names.
+    steps::clean_home(ctx, &crate::official::monitor_names(), &format!("{WORK_DIR}/home/{}", c.live_user))?;
+
     if c.dconf_to_live_user {
         let source = format!("{WORK_DIR}/etc/skel/.config/dconf");
         let parent = format!("{WORK_DIR}/home/{}/.config", c.live_user);
@@ -305,6 +309,20 @@ mod tests {
         for line in touched(&lines) {
             assert!(!line.contains("/etc/skel") || line.starts_with("$ rm "), "{line}");
             assert!(!line.contains("dconf"), "{line}");
+        }
+    }
+
+    /// The names of the monitors go out of the copy in the four editions, and never of the machine.
+    #[test]
+    fn the_monitors_are_taken_out_of_the_copy_only() {
+        for codename in crate::official::OFFICIAL {
+            let lines = record(&config(codename));
+            for rule in crate::official::monitor_names() {
+                let cleaned: Vec<&String> = lines.iter().filter(|l| l.starts_with("~ ") && l.contains("/home/liveuser/") && l.contains(&rule.path)).collect();
+                assert_eq!(cleaned.len(), 1, "{codename}: {}", rule.path);
+                assert!(cleaned[0].starts_with(&format!("~ {WORK_DIR}/home/liveuser/")), "{codename}: {}", cleaned[0]);
+            }
+            assert!(!lines.iter().any(|l| l.starts_with("$ rm ") && (l.contains("monitors.xml") || l.contains("kwinoutputconfig"))), "{codename}");
         }
     }
 

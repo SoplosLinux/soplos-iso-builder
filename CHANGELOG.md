@@ -2,6 +2,20 @@
 
 All notable changes to Soplos ISO Builder are documented in this file.
 
+## [3.0.0-7] - 2026-12-23
+
+### Fixed
+
+- The ISOs made in "My ISOs" carried the monitors of the machine they were made on, in the home of
+  the live user and in the login screen of Plasma. They are left out of the copy, in the four
+  editions, so the live session takes the real monitor of each computer:
+  - `monitors.xml` of GNOME, and `kwinoutputconfig.json` and `kscreen` of Plasma, are new rules in
+    the list of files that are not copied.
+  - The names of monitors inside the settings of Dolphin and of the Xfce desktop are taken out of
+    the copy; the rest of those files stays.
+  - The machine the ISO is made on is not touched.
+- Settings saved before get the new rules once; what the user changes afterwards is kept.
+
 ## [3.0.0-6] - 2026-12-23
 
 ### Fixed

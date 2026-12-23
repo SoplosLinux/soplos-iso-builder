@@ -684,18 +684,9 @@ pub(crate) fn ids_in_copy(user: &str) -> Option<(String, String)> {
     }).next()
 }
 
-/// What each desktop leaves in the home of the live user, removed from the copy.
-fn cleanup(ctx: &Ctx, edition: &Edition) -> Result<(), String> {
-    let home = format!("{WORK_DIR}/home/{}", edition.live_user);
-    for path in &edition.desktop.cleanup_home {
-        remove_pattern(ctx, &format!("{home}/{path}"))?;
-    }
-    for path in &edition.desktop.cleanup_root {
-        remove_pattern(ctx, &format!("{WORK_DIR}{path}"))?;
-    }
-    // The home of the live user in the copy is the one of this machine, so it carries what the
-    // skel carried: the same cleaning (no name of a monitor: the ISO starts on any hardware).
-    for rule in &edition.desktop.skel.clean {
+/// The files of a home of the copy, without what the rules say belongs to the machine.
+pub(crate) fn clean_home(ctx: &Ctx, rules: &[crate::edition::SkelClean], home: &str) -> Result<(), String> {
+    for rule in rules {
         let target = format!("{home}/{}", rule.path);
         if ctx.recording() {
             ctx.log(&format!("~ {target}: what belongs to the machine is taken out"));
@@ -708,6 +699,21 @@ fn cleanup(ctx: &Ctx, edition: &Edition) -> Result<(), String> {
             }
         }
     }
+    Ok(())
+}
+
+/// What each desktop leaves in the home of the live user, removed from the copy.
+fn cleanup(ctx: &Ctx, edition: &Edition) -> Result<(), String> {
+    let home = format!("{WORK_DIR}/home/{}", edition.live_user);
+    for path in &edition.desktop.cleanup_home {
+        remove_pattern(ctx, &format!("{home}/{path}"))?;
+    }
+    for path in &edition.desktop.cleanup_root {
+        remove_pattern(ctx, &format!("{WORK_DIR}{path}"))?;
+    }
+    // The home of the live user in the copy is the one of this machine, so it carries what the
+    // skel carried: the same cleaning (no name of a monitor: the ISO starts on any hardware).
+    clean_home(ctx, &edition.desktop.skel.clean, &home)?;
     for path in &edition.desktop.inject_into_live_user {
         let source = format!("{WORK_DIR}/etc/skel/{path}");
         let target = format!("{home}/{path}");
@@ -1048,6 +1054,28 @@ mod tests {
             assert!(clean.contains("</channel>"), "the channel is whole");
             assert_eq!(clean.matches("<property").count() - clean.matches("/>").count(), clean.matches("</property>").count());
         }
+    }
+
+    /// The home of the live user of the official ISOs: the names of the monitors go out of the files
+    /// that have them, what else is in them stays, and a home without them is left alone.
+    #[test]
+    fn the_live_home_loses_the_names_of_the_monitors_and_nothing_else() {
+        let dir = Scratch::new("live-monitors");
+        let ctx = real_ctx(Rc::new(RefCell::new(Vec::new())));
+        let rules = crate::official::monitor_names();
+        clean_home(&ctx, &rules, &dir.path("empty")).unwrap();
+        assert!(!std::path::Path::new(&dir.path("empty")).exists());
+        let (dolphin, xfce) = (dir.path(&format!("home/{}", rules[0].path)), dir.path(&format!("home/{}", rules[1].path)));
+        for file in [&dolphin, &xfce] {
+            std::fs::create_dir_all(std::path::Path::new(file).parent().unwrap()).unwrap();
+        }
+        std::fs::write(&dolphin, "[State]\nState=AAAA\nVirtual-1=Virtual-1\n").unwrap();
+        let block = |name: &str| format!("      <property name=\"{name}\" type=\"empty\">\n        <property name=\"workspace0\" type=\"empty\">\n          <property name=\"last-image\" type=\"string\" value=\"x.svg\"/>\n        </property>\n      </property>\n");
+        let text = |blocks: &str| format!("<channel name=\"xfce4-desktop\" version=\"1.0\">\n  <property name=\"backdrop\" type=\"empty\">\n    <property name=\"auto-assign-monitor\" type=\"empty\"/>\n    <property name=\"screen0\" type=\"empty\">\n{blocks}    </property>\n  </property>\n  <property name=\"desktop-icons\" type=\"empty\"/>\n</channel>\n");
+        std::fs::write(&xfce, text(&format!("{}{}", block("monitor0"), block("monitorVirtual-1")))).unwrap();
+        clean_home(&ctx, &rules, &dir.path("home")).unwrap();
+        assert_eq!(std::fs::read_to_string(&dolphin).unwrap(), "[State]\nState=AAAA\n");
+        assert_eq!(std::fs::read_to_string(&xfce).unwrap(), text(""));
     }
 
     #[test]
