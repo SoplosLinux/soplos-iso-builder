@@ -145,7 +145,7 @@ fn tree(ctx: &Ctx, edition: &Edition, version: &str, root: &str) -> Result<(), S
 /// The keys the script `gsettings` took out of the dump of dconf: the keyboard (the
 /// installer's choice is respected), the histories and the notifications, and the
 /// region and the languages (left blank).
-const DCONF_DROPPED: [&str; 14] = [
+const DCONF_DROPPED: [&str; 20] = [
     "sources=",
     "mru-sources=",
     "xkb-options=",
@@ -160,6 +160,13 @@ const DCONF_DROPPED: [&str; 14] = [
     "notification-list=",
     "region=",
     "languages=",
+    // Of Mousepad and the text editors, and the keyboard of ibus.
+    "search-history=",
+    "replace-history=",
+    "session=[",
+    "command-history=",
+    "last-save-directory=",
+    "preload-engines=",
 ];
 const DCONF_SYNC_KEY: &str = "panel-element-positions-monitors-sync=";
 const DCONF_DASH_SECTION: &str = "[org/gnome/shell/extensions/dash-to-panel]";
@@ -1015,7 +1022,7 @@ mod tests {
             assert!(!log.iter().any(|l| l.contains("dconf")), "{codename}");
             // Each allowed file goes from the home to the skel, as a link when it is one, owned by root.
             assert!(log.contains(&format!("$ cp -a --no-preserve=ownership /home/tester/{sample} /etc/skel/{sample}")), "{codename}");
-            assert!(log.contains(&"$ ln -sfn /usr/share/themes/Orchis-Orange /etc/skel/.themes/Orchis-Orange".to_string()), "{codename}");
+            assert!(log.contains(&"$ ln -sfn /usr/share/themes/Soplos-Dark /etc/skel/.themes/Soplos-Dark".to_string()), "{codename}");
             // What is not in the list is never copied: no secrets, no history.
             assert!(!log.iter().any(|l| l.starts_with("$ cp ") && (l.contains(".ssh") || l.contains(".gnupg") || l.contains("history"))), "{codename}");
         }
@@ -1083,8 +1090,8 @@ mod tests {
         assert_eq!(read(".local/state/dolphinstaterc"), "[General]\nSize=2\n", "the monitor of the VM is taken out");
         assert!(!Path::new(&format!("{skel}/.ssh")).exists() && !Path::new(&format!("{skel}/.config/new-app-rc")).exists());
         // The links are made, whether their target is there or not.
-        let link = std::fs::read_link(format!("{skel}/.themes/Orchis-Orange-Dark")).unwrap();
-        assert_eq!(link, Path::new("/usr/share/themes/Orchis-Orange-Dark"));
+        let link = std::fs::read_link(format!("{skel}/.themes/Soplos-Dark")).unwrap();
+        assert_eq!(link, Path::new("/usr/share/themes/Soplos-Dark"));
         // What the home did not have is said, and the skel is not emptied for it.
         let log = seen.borrow().join("\n");
         assert!(log.contains("WARNING") && log.contains("are not in the home of tester"), "{log}");

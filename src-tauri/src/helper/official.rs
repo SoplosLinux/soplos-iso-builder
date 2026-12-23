@@ -27,6 +27,12 @@ pub fn build(ctx: &Ctx, c: &OfficialConfig) -> Result<(), String> {
         ctx.check_cancelled()?;
         begin(ctx, "dconf");
         steps::dconf_to_skel(ctx, &c.dconf_user)?;
+        // What GNOME does not keep in dconf: the programs that open each kind of file, the
+        // terminal, the shells... Without them a new user does not get what the live user has.
+        if c.codename == "boro" && !c.skel_files.is_empty() {
+            let home = steps::home_of(&c.dconf_user).unwrap_or_else(|| format!("/home/{}", c.dconf_user));
+            steps::sync_skel(ctx, &c.skel_sync(true), &c.dconf_user, &home, "/etc/skel")?;
+        }
     }
     if c.files_to_skel {
         ctx.check_cancelled()?;
@@ -34,12 +40,17 @@ pub fn build(ctx: &Ctx, c: &OfficialConfig) -> Result<(), String> {
         let home = steps::home_of(&c.skel_user).unwrap_or_else(|| format!("/home/{}", c.skel_user));
         steps::sync_skel(ctx, &c.skel_sync(true), &c.skel_user, &home, "/etc/skel")?;
     }
-    // Sway keeps the icons, the theme, the cursor and the font in dconf. They are saved the way of
-    // Boro (dumped, what belongs to this machine taken out, compiled), after the files, so the
-    // compiled file is the one that stays.
-    if c.codename == "sway" && c.files_to_skel {
+    // The programs of GTK read the icons, the theme, the cursor and the font from dconf, in Sway
+    // and also in Xfce and Plasma. It is saved the way of Boro (dumped, what belongs to this machine
+    // taken out, compiled), after the files, so the compiled file is the one that stays.
+    if c.codename != "boro" && c.files_to_skel {
         ctx.check_cancelled()?;
-        steps::dconf_to_skel(ctx, &c.skel_user)?;
+        // Tyron and Tyson do not have to have `dconf-cli`.
+        if c.codename == "sway" || ctx.recording() || ctx.exists("/usr/bin/dconf") {
+            steps::dconf_to_skel(ctx, &c.skel_user)?;
+        } else {
+            ctx.note("WARNING: dconf-cli is not installed: the dconf of /etc/skel goes as it is, with the icons and the theme it had");
+        }
     }
     if c.make_initrd {
         ctx.check_cancelled()?;
@@ -250,15 +261,26 @@ mod tests {
     }
 
     #[test]
-    fn sway_saves_the_dconf_of_the_user_like_boro_after_its_files() {
-        let mut sway = config("sway");
-        let lines = record(&sway);
-        let compile = lines.iter().position(|l| l.starts_with("$ dconf compile /etc/skel/.config/dconf/user")).expect("dconf is compiled");
-        let last_file = lines.iter().rposition(|l| l.starts_with("$ cp -a --no-preserve=ownership /home/liveuser/")).expect("files are copied");
-        assert!(compile > last_file);
-        assert!(lines.iter().any(|l| l == "$ runuser -u liveuser -- env HOME=/home/liveuser dconf dump /"));
-        sway.files_to_skel = false;
-        assert!(!record(&sway).iter().any(|l| l.contains("dconf")));
+    fn boro_saves_the_files_of_the_home_with_its_dconf() {
+        let mut boro = config("boro");
+        let copied = "$ cp -a --no-preserve=ownership /home/liveuser/.config/mimeapps.list /etc/skel/.config/mimeapps.list";
+        assert!(record(&boro).iter().any(|l| l == copied));
+        boro.dconf_to_skel = false;
+        assert!(!record(&boro).iter().any(|l| l.starts_with("$ cp") && l.contains("/etc/skel/") && !l.contains(WORK_DIR)));
+    }
+
+    #[test]
+    fn the_others_save_the_dconf_of_the_user_like_boro_after_their_files() {
+        for codename in ["tyron", "tyson", "sway"] {
+            let mut sway = config(codename);
+            let lines = record(&sway);
+            let compile = lines.iter().position(|l| l.starts_with("$ dconf compile /etc/skel/.config/dconf/user")).expect("dconf is compiled");
+            let last_file = lines.iter().rposition(|l| l.starts_with("$ cp -a --no-preserve=ownership /home/liveuser/")).expect("files are copied");
+            assert!(compile > last_file);
+            assert!(lines.iter().any(|l| l == "$ runuser -u liveuser -- env HOME=/home/liveuser dconf dump /"));
+            sway.files_to_skel = false;
+            assert!(!record(&sway).iter().any(|l| l.contains("dconf")));
+        }
     }
 
     #[test]

@@ -50,15 +50,17 @@
         ".config/waybar/style.css",
         ".config/xarchiver/xarchiverrc",
         ".config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml",
-        ".config/yad.conf"
+        ".config/yad.conf",
+        ".config/btop/btop.conf",
+        ".config/htop/htoprc",
+        ".config/soplos-terminal/config",
+        ".config/swappy/config",
+        ".config/xfce4/helpers.rc",
+        ".local/share/xfce4/helpers/custom-TerminalEmulator.desktop"
       ],
       "links": [
-        { "path": ".themes/Orchis-Orange", "target": "/usr/share/themes/Orchis-Orange" },
-        { "path": ".themes/Orchis-Orange-Compact", "target": "/usr/share/themes/Orchis-Orange-Compact" },
-        { "path": ".themes/Orchis-Orange-Dark", "target": "/usr/share/themes/Orchis-Orange-Dark" },
-        { "path": ".themes/Orchis-Orange-Dark-Compact", "target": "/usr/share/themes/Orchis-Orange-Dark-Compact" },
-        { "path": ".themes/Orchis-Orange-Light", "target": "/usr/share/themes/Orchis-Orange-Light" },
-        { "path": ".themes/Orchis-Orange-Light-Compact", "target": "/usr/share/themes/Orchis-Orange-Light-Compact" }
+        { "path": ".themes/Soplos-Dark", "target": "/usr/share/themes/Soplos-Dark" },
+        { "path": ".themes/Soplos-Light", "target": "/usr/share/themes/Soplos-Light" }
       ],
       "clean": []
     },

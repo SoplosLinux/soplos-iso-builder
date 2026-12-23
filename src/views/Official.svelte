@@ -127,7 +127,7 @@
     [config, excludesText, includesText, cleanupText, skelFilesText, skelLinksText, mine].length > 0 &&
     JSON.stringify(current()) !== savedText;
   $: edition = EDITIONS.find((e) => e.codename === codename)!;
-  // Boro saves the settings of GNOME (dconf); Tyron and Tyson, the files of their desktop.
+  // Boro saves the settings of GNOME (dconf) and its files; the others, the files of their desktop.
   $: gnome = codename === "boro";
   $: isoFile = config ? config.isoName.replaceAll("{version}", config.version) : "";
   $: isoPath = config ? `${config.outputDir.replace(/\/+$/, "")}/${isoFile}` : "";
@@ -436,6 +436,14 @@
                   <label class="flex items-center gap-2 {small}">
                     {$_("official.desktop.user")}
                     <input class="{input} max-w-[200px]" bind:value={config.dconfUser} />
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class={small}>{$_("official.desktop.fileList")}</span>
+                    <textarea class={area} rows={rowsOf(skelFilesText)} spellcheck="false" bind:value={skelFilesText}></textarea>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class={small}>{$_("official.desktop.links")}</span>
+                    <textarea class={area} rows={rowsOf(skelLinksText, 2, 8)} spellcheck="false" bind:value={skelLinksText}></textarea>
                   </label>
                 {/if}
                 <Switch bind:checked={config.dconfToLiveUser} label={$_("official.desktop.live")} help={$_("official.desktop.liveHelp")} />

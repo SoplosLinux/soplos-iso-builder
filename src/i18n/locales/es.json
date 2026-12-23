@@ -210,7 +210,7 @@
       "summaryGnome": "Los ajustes de GNOME de {user} se guardan para los usuarios nuevos",
       "summaryFiles": "{count} ficheros de {user} se guardan para los usuarios nuevos",
       "gnome": "Guardar los ajustes de GNOME para los usuarios nuevos",
-      "gnomeHelp": "Como el script gsettings: el escritorio de este usuario pasa a /etc/skel, sin el teclado, los historiales ni los monitores.",
+      "gnomeHelp": "Como el script gsettings: el escritorio de este usuario pasa a /etc/skel, sin el teclado, los historiales ni los monitores. También se copian los ficheros de la lista.",
       "files": "Guardar los ajustes del escritorio para los usuarios nuevos",
       "filesHelp": "Los ficheros de la lista se copian del home de este usuario a /etc/skel, que es con lo que empieza cada usuario nuevo.",
       "user": "Usuario",

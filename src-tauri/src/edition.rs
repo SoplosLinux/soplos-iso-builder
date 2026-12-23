@@ -562,14 +562,14 @@ mod tests {
             assert_eq!(desktop.skel_export, "sync");
             assert!(desktop.inject_into_live_user.is_empty());
             assert!(desktop.skel.sync.len() > 40, "{codename}");
-            // No file is listed twice, no secret is listed, and the six links are the ones of the VMs.
+            // No file is listed twice, no secret is listed, and the two links are the ones of the Soplos themes.
             let unique: BTreeSet<_> = desktop.skel.sync.iter().collect();
             assert_eq!(unique.len(), desktop.skel.sync.len(), "{codename} lists a file twice");
             for secret in [".ssh", ".gnupg", ".mozilla", "token", "credentials", ".netrc", "cookies", "chromium", "BraveSoftware"] {
                 assert!(!desktop.skel.sync.iter().any(|p| p.contains(secret)), "{codename}: {secret}");
             }
-            assert_eq!(desktop.skel.links.len(), 6, "{codename}");
-            assert!(desktop.skel.links.iter().all(|l| l.path.starts_with(".themes/Orchis-Orange") && l.target == format!("/usr/share/themes/{}", &l.path[8..])));
+            assert_eq!(desktop.skel.links.len(), 2, "{codename}");
+            assert!(desktop.skel.links.iter().all(|l| l.path.starts_with(".themes/Soplos-") && l.target == format!("/usr/share/themes/{}", &l.path[8..])));
         }
     }
 
@@ -602,13 +602,13 @@ mod tests {
             walk(&skel, &skel, &mut found);
             for file in found {
                 let listed = list.iter().any(|p| &file == p || file.starts_with(&format!("{p}/")));
-                let apart = aside.contains(&file.as_str());
+                let apart = aside.contains(&file.as_str()) || crate::official::is_retired(&file);
                 // The links of .themes are not in the copy shared by SMB: only real files count here.
                 assert!(listed || apart, "{codename}: {file} is in the skel and in neither list");
                 assert!(!(listed && apart), "{codename}: {file} is in both lists");
             }
-            // And everything listed exists in the skel of the VM.
-            for p in &list {
+            // And everything listed exists in the skel of the VM, but for what was added later.
+            for p in list.iter().filter(|p| !crate::official::new_skel_files(codename).contains(&p.as_str())) {
                 assert!(skel.join(p).exists(), "{codename}: {p} is listed and the skel has not got it");
             }
         }

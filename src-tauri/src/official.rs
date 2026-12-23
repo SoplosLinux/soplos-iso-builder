@@ -162,24 +162,91 @@ const LEFTOVERS: [&str; 36] = [
     "/etc/skel/.local/share/gnome-shell/session-active-history.json",
 ];
 
-/// Raised when `LEFTOVERS` grows: settings saved with a lower number take the new rules once.
-const RULES_VERSION: u32 = 1;
+/// The terminals and the shell Soplos no longer has: Soplos Terminal took their place. What is left
+/// of them in a home or in the skel does not go into the ISO, nor do their files to the skel.
+const RETIRED: [&str; 3] = ["fish", "ghostty", "kitty"];
+
+fn retired_rules() -> Vec<String> {
+    ["/home/*", "/etc/skel"].iter().flat_map(|home| RETIRED.iter().map(move |name| format!("{home}/.config/{name}"))).collect()
+}
+
+pub(crate) fn is_retired(file: &str) -> bool {
+    RETIRED.iter().any(|name| file == format!(".config/{name}") || file.starts_with(&format!(".config/{name}/")))
+}
+
+/// The links to the Orchis themes: Soplos-Dark and Soplos-Light took their place. The ones left in
+/// a home or in the skel do not go into the ISO.
+const ORCHIS_LINKS: [&str; 2] = ["/home/*/.themes/Orchis-Orange*", "/etc/skel/.themes/Orchis-Orange*"];
+
+fn is_orchis_link(line: &str) -> bool {
+    line.trim().starts_with(".themes/Orchis-Orange")
+}
+
+/// The launcher `helpers.rc` names as the default terminal: without it Xfce and Thunar find none.
+const XFCE_TERMINAL: &str = ".local/share/xfce4/helpers/custom-TerminalEmulator.desktop";
+
+/// The files of the home added to the lists of 3.0.0-6: the live session had them and a new user
+/// did not. Boro had no list at all, so it takes the whole one.
+pub(crate) fn new_skel_files(codename: &str) -> &'static [&'static str] {
+    match codename {
+        "tyron" => &[".config/btop/btop.conf", ".config/htop/htoprc", ".config/soplos-terminal/config", XFCE_TERMINAL],
+        "tyson" => &[
+            ".config/btop/btop.conf",
+            ".config/htop/htoprc",
+            ".config/soplos-terminal/config",
+            ".config/arkrc",
+            ".config/fontconfig/fonts.conf",
+            ".config/kiorc",
+        ],
+        "sway" => &[
+            ".config/btop/btop.conf",
+            ".config/htop/htoprc",
+            ".config/soplos-terminal/config",
+            ".config/swappy/config",
+            ".config/xfce4/helpers.rc",
+            XFCE_TERMINAL,
+        ],
+        _ => &[],
+    }
+}
+
+/// Raised when the program has new rules: settings saved with a lower number take them once.
+/// 1: `LEFTOVERS`. 2: `RETIRED`, `new_skel_files` and the list of files of Boro. 3: the links to
+/// the Soplos themes instead of the ones to Orchis.
+const RULES_VERSION: u32 = 3;
 
 /// Settings saved by an earlier version keep their own lists, so new rules never reached them.
 /// They are added once, at the end of the list, where the user sees them; one that the user takes
 /// out later and saves is not added again.
 fn with_new_rules(mut config: OfficialConfig) -> OfficialConfig {
-    if config.rules_version < RULES_VERSION {
+    if config.rules_version < 1 {
         add_leftovers(&mut config.excludes);
-        config.rules_version = RULES_VERSION;
     }
+    if config.rules_version < 2 {
+        add_missing(&mut config.excludes, retired_rules());
+        config.skel_files.retain(|f| !is_retired(f));
+        if config.codename == "boro" && config.skel_files.is_empty() {
+            config.skel_files = defaults("boro").map(|c| c.skel_files).unwrap_or_default();
+        }
+        add_missing(&mut config.skel_files, new_skel_files(&config.codename).iter().map(|f| f.to_string()));
+    }
+    if config.rules_version < 3 {
+        add_missing(&mut config.excludes, ORCHIS_LINKS.iter().map(|r| r.to_string()));
+        config.skel_links.retain(|l| !is_orchis_link(l));
+        add_missing(&mut config.skel_links, defaults(&config.codename).map(|c| c.skel_links).unwrap_or_default());
+    }
+    config.rules_version = config.rules_version.max(RULES_VERSION);
     config
 }
 
 fn add_leftovers(excludes: &mut Vec<String>) {
-    for rule in LEFTOVERS {
-        if !excludes.iter().any(|r| r == rule) {
-            excludes.push(rule.to_string());
+    add_missing(excludes, LEFTOVERS.iter().map(|r| r.to_string()));
+}
+
+fn add_missing(list: &mut Vec<String>, items: impl IntoIterator<Item = String>) {
+    for item in items {
+        if !list.contains(&item) {
+            list.push(item);
         }
     }
 }
@@ -319,6 +386,8 @@ pub fn defaults(codename: &str) -> Option<OfficialConfig> {
         _ => return None,
     };
     add_leftovers(&mut excludes);
+    add_missing(&mut excludes, retired_rules());
+    add_missing(&mut excludes, ORCHIS_LINKS.iter().map(|r| r.to_string()));
     let boro = codename == "boro";
     // The lists of files of Tyron and Tyson are the ones of their data files, taken from the
     // skels of their machines.
@@ -587,9 +656,9 @@ mod tests {
         assert!(!boro.files_to_skel);
         let tyron = defaults("tyron").unwrap();
         assert!(!tyron.dconf_to_skel && !tyron.dconf_to_live_user && !tyron.check_gdm);
-        assert!(tyron.files_to_skel && tyron.skel_clean && tyron.skel_files.len() > 30 && tyron.skel_links.len() == 6);
+        assert!(tyron.files_to_skel && tyron.skel_clean && tyron.skel_files.len() > 30 && tyron.skel_links.len() == 2);
         let sync = tyron.skel_sync(true);
-        assert_eq!(sync.links[0].target, "/usr/share/themes/Orchis-Orange");
+        assert_eq!(sync.links[0].target, "/usr/share/themes/Soplos-Dark");
         assert!(!sync.clean.is_empty());
         assert!(tyron.excludes.contains(&"/home/*/Plantillas".to_string()));
         assert!(defaults("tyson").unwrap().excludes.contains(&"/var/lib/tpm2-tss/*".to_string()));
@@ -616,6 +685,70 @@ mod tests {
         }
     }
 
+    /// Boro saved its dconf only, so its settings saved until now have no list of files.
+    #[test]
+    fn saved_settings_of_boro_get_the_files_of_the_home_once() {
+        let mut old = defaults("boro").unwrap();
+        assert!(old.skel_files.contains(&".config/mimeapps.list".to_string()));
+        old.skel_files.clear();
+        old.rules_version = 1;
+        let excludes = old.excludes.clone();
+        let mut c = with_new_rules(old);
+        assert_eq!((&c.skel_files, &c.excludes), (&defaults("boro").unwrap().skel_files, &excludes));
+        assert!(!c.skel_files.iter().any(|f| is_retired(f)));
+        c.check().unwrap();
+        c.skel_files.clear();
+        assert!(with_new_rules(c).skel_files.is_empty());
+    }
+
+    /// The lists already saved of the other three lose the files of the terminals that are gone, get
+    /// the new ones, and keep what the user had or had taken out.
+    #[test]
+    fn saved_lists_of_files_are_brought_up_to_date_once() {
+        for codename in ["tyron", "tyson", "sway"] {
+            let mut old = defaults(codename).unwrap();
+            old.rules_version = 1;
+            old.excludes.retain(|r| !retired_rules().contains(r));
+            old.skel_files = vec![".bashrc".into(), ".config/ghostty/config".into(), ".config/mine".into()];
+            let mut c = with_new_rules(old);
+            let mut wanted = vec![".bashrc".to_string(), ".config/mine".into()];
+            wanted.extend(new_skel_files(codename).iter().map(|f| f.to_string()));
+            assert_eq!(c.skel_files, wanted);
+            assert!(retired_rules().iter().all(|r| c.excludes.contains(r)));
+            c.check().unwrap();
+            c.skel_files.pop();
+            assert_eq!(with_new_rules(c.clone()), c);
+        }
+        for codename in OFFICIAL {
+            let files = defaults(codename).unwrap().skel_files;
+            assert!(new_skel_files(codename).iter().all(|f| files.contains(&f.to_string())), "{codename}");
+            assert!(files.contains(&".config/soplos-terminal/config".to_string()) && !files.iter().any(|f| is_retired(f)), "{codename}");
+        }
+    }
+
+    /// The links saved to Orchis become the ones to the Soplos themes, once; the links of the user
+    /// stay, and one taken out afterwards is not added again.
+    #[test]
+    fn saved_links_to_orchis_become_the_soplos_ones_once() {
+        for codename in OFFICIAL {
+            let mut old = defaults(codename).unwrap();
+            old.rules_version = 2;
+            old.excludes.retain(|r| !ORCHIS_LINKS.contains(&r.as_str()));
+            let mine = ".themes/Mine -> /usr/share/themes/Mine".to_string();
+            old.skel_links = vec![".themes/Orchis-Orange-Dark -> /usr/share/themes/Orchis-Orange-Dark".into(), mine.clone()];
+            let mut c = with_new_rules(old);
+            assert_eq!(
+                c.skel_links,
+                [mine, ".themes/Soplos-Dark -> /usr/share/themes/Soplos-Dark".into(), ".themes/Soplos-Light -> /usr/share/themes/Soplos-Light".into()],
+                "{codename}"
+            );
+            assert!(ORCHIS_LINKS.iter().all(|r| c.excludes.contains(&r.to_string())), "{codename}");
+            c.check().unwrap();
+            c.skel_links.pop();
+            assert_eq!(with_new_rules(c.clone()), c);
+        }
+    }
+
     /// The rules as rsync applies them, on files the ISOs of 2027.01 had, and on settings of the
     /// desktop that must stay.
     #[test]
@@ -638,17 +771,21 @@ mod tests {
             "root/.local/share/recently-used.xbel",
             "root/.local/share/Trash/files/Next",
             "etc/skel/.local/share/gnome-shell/session-active-history.json",
+            "home/liveuser/.config/fish/config.fish",
+            "etc/skel/.config/ghostty/config.ghostty",
+            "home/liveuser/.themes/Orchis-Orange-Dark-Compact",
+            "etc/skel/.themes/Orchis-Orange",
         ];
         let stays = [
             "home/liveuser/.config/dconf/user",
             "home/liveuser/.config/sway/config",
             "home/liveuser/.config/kdeglobals",
-            "home/liveuser/.config/fish/config.fish",
             "home/liveuser/.local/share/gnome-shell/extensions/a/extension.js",
             "home/liveuser/.local/share/keyrings/login.keyring",
             "home/liveuser/.bashrc",
             "root/.bashrc",
             "etc/skel/.config/dconf/user",
+            "etc/skel/.themes/Soplos-Dark",
         ];
         for path in out.iter().chain(&stays) {
             let file = root.join("from").join(path);
@@ -691,7 +828,7 @@ mod tests {
                 .map(|l| l.split('"').next().unwrap_or("").to_string())
                 .collect();
             let mut mine = defaults(codename).unwrap().excludes;
-            mine.retain(|r| from_script.contains(r) || !BUILDER_EXCLUDES.contains(&r.as_str()) && !LEFTOVERS.contains(&r.as_str()));
+            mine.retain(|r| from_script.contains(r) || !BUILDER_EXCLUDES.contains(&r.as_str()) && !LEFTOVERS.contains(&r.as_str()) && !retired_rules().contains(r) && !ORCHIS_LINKS.contains(&r.as_str()));
             let (mut a, mut b) = (from_script.clone(), mine.clone());
             a.sort();
             b.sort();

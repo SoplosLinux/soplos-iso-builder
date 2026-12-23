@@ -160,6 +160,18 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-6" date="2026-12-23">
+      <description>
+        <p>Installed systems of the four editions get the settings of the live user: default programs, icons, theme and terminal.</p>
+        <p xml:lang="es">Los sistemas instalados de las cuatro ediciones reciben los ajustes del usuario live: programas predeterminados, iconos, tema y terminal.</p>
+        <p xml:lang="fr">Les systèmes installés des quatre éditions reçoivent les réglages de l’utilisateur live : programmes par défaut, icônes, thème et terminal.</p>
+        <p xml:lang="pt">Os sistemas instalados das quatro edições recebem as definições do utilizador live: programas predefinidos, ícones, tema e terminal.</p>
+        <p xml:lang="de">Installierte Systeme der vier Editionen erhalten die Einstellungen des Live-Benutzers: Standardprogramme, Symbole, Thema und Terminal.</p>
+        <p xml:lang="it">I sistemi installati delle quattro edizioni ricevono le impostazioni dell’utente live: programmi predefiniti, icone, tema e terminale.</p>
+        <p xml:lang="ro">Sistemele instalate din cele patru ediții primesc setările utilizatorului live: programe implicite, pictograme, temă și terminal.</p>
+        <p xml:lang="ru">Установленные системы всех четырёх выпусков получают настройки пользователя live: программы по умолчанию, значки, тему и терминал.</p>
+      </description>
+    </release>
     <release version="3.0.0-5" date="2026-12-23">
       <description>
         <p>The ISOs no longer carry the browsing history, the recent files or other traces of the live user.</p>

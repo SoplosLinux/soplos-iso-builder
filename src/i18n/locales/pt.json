@@ -210,7 +210,7 @@
       "summaryGnome": "As definições do GNOME de {user} guardam-se para os utilizadores novos",
       "summaryFiles": "{count} ficheiros de {user} guardam-se para os utilizadores novos",
       "gnome": "Guardar as definições do GNOME para os utilizadores novos",
-      "gnomeHelp": "Como o script gsettings: o ambiente deste utilizador passa para /etc/skel, sem o teclado, os históricos nem os monitores.",
+      "gnomeHelp": "Como o script gsettings: o ambiente deste utilizador passa para /etc/skel, sem o teclado, os históricos nem os monitores. Os ficheiros da lista também são copiados.",
       "files": "Guardar as definições do ambiente de trabalho para os utilizadores novos",
       "filesHelp": "Os ficheiros da lista copiam-se da home deste utilizador para /etc/skel, com o que começa cada utilizador novo.",
       "user": "Utilizador",

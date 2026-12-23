@@ -210,7 +210,7 @@
       "summaryGnome": "Setările GNOME ale lui {user} se salvează pentru utilizatorii noi",
       "summaryFiles": "{count} fișiere ale lui {user} se salvează pentru utilizatorii noi",
       "gnome": "Salvează setările GNOME pentru utilizatorii noi",
-      "gnomeHelp": "Ca scriptul gsettings: desktopul acestui utilizator trece în /etc/skel, fără tastatură, istorice sau monitoare.",
+      "gnomeHelp": "Ca scriptul gsettings: desktopul acestui utilizator trece în /etc/skel, fără tastatură, istorice sau monitoare. Se copiază și fișierele din listă.",
       "files": "Salvează setările desktopului pentru utilizatorii noi",
       "filesHelp": "Fișierele din listă se copiază din home-ul acestui utilizator în /etc/skel, cu care pornește fiecare utilizator nou.",
       "user": "Utilizator",

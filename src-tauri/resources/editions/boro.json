@@ -19,6 +19,30 @@
   "desktop": {
     "id": "gnome",
     "skelExport": "gnome-dconf",
+    "skel": {
+      "sync": [
+        ".bash_logout",
+        ".bashrc",
+        ".face",
+        ".profile",
+        ".zshrc",
+        ".config/btop/btop.conf",
+        ".config/fastfetch/config.jsonc",
+        ".config/gtk-3.0/settings.ini",
+        ".config/gtk-4.0/settings.ini",
+        ".config/htop/htoprc",
+        ".config/mimeapps.list",
+        ".config/neofetch/config.conf",
+        ".config/soplos-terminal/config",
+        ".config/gnome-xdg-terminals.list",
+        ".config/xdg-terminals.list"
+      ],
+      "links": [
+        { "path": ".themes/Soplos-Dark", "target": "/usr/share/themes/Soplos-Dark" },
+        { "path": ".themes/Soplos-Light", "target": "/usr/share/themes/Soplos-Light" }
+      ],
+      "clean": []
+    },
     "injectIntoLiveUser": [".config/dconf"],
     "extraExcludes": [
       "/home/*/.cache/*",

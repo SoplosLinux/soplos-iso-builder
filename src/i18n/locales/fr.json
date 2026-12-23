@@ -210,7 +210,7 @@
       "summaryGnome": "Les réglages GNOME de {user} sont enregistrés pour les nouveaux utilisateurs",
       "summaryFiles": "{count} fichiers de {user} sont enregistrés pour les nouveaux utilisateurs",
       "gnome": "Enregistrer les réglages GNOME pour les nouveaux utilisateurs",
-      "gnomeHelp": "Comme le script gsettings : le bureau de cet utilisateur passe dans /etc/skel, sans le clavier, les historiques ni les écrans.",
+      "gnomeHelp": "Comme le script gsettings : le bureau de cet utilisateur passe dans /etc/skel, sans le clavier, les historiques ni les écrans. Les fichiers de la liste sont aussi copiés.",
       "files": "Enregistrer les réglages du bureau pour les nouveaux utilisateurs",
       "filesHelp": "Les fichiers de la liste sont copiés du home de cet utilisateur vers /etc/skel, ce avec quoi commence chaque nouvel utilisateur.",
       "user": "Utilisateur",

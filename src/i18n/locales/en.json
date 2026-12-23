@@ -210,7 +210,7 @@
       "summaryGnome": "The GNOME settings of {user} are saved for new users",
       "summaryFiles": "{count} files of {user} are saved for new users",
       "gnome": "Save the GNOME settings for new users",
-      "gnomeHelp": "Like the gsettings script: the desktop of this user goes to /etc/skel, without the keyboard, the histories or the monitors.",
+      "gnomeHelp": "Like the gsettings script: the desktop of this user goes to /etc/skel, without the keyboard, the histories or the monitors. The files of the list are copied too.",
       "files": "Save the desktop settings for new users",
       "filesHelp": "The files of the list are copied from the home of this user to /etc/skel, which is what every new user starts with.",
       "user": "User",

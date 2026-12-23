@@ -2,6 +2,33 @@
 
 All notable changes to Soplos ISO Builder are documented in this file.
 
+## [3.0.0-6] - 2026-12-23
+
+### Fixed
+
+- Settings of the live user that did not reach a new user of the installed system, found by
+  comparing the home of the live session with `/etc/skel` in the four ISOs:
+  - Boro saved only dconf. It now has a list of files too: the programs that open each kind of
+    file (a `.deb` opened with File Roller and not with Soplos Store), GTK, the shells and the
+    default terminal. The list can be seen and changed in "My ISOs".
+  - Tyron and Tyson did not save dconf, so programs of GTK asked for an icon theme that is no
+    longer installed. It is saved as in Boro and Sway when `dconf-cli` is installed.
+  - All of them: the settings of Soplos Terminal, btop and htop. Tyson: the fonts, Ark and the
+    trash. Sway: the folder of the screenshots.
+  - Tyron and Sway: the launcher of the default terminal (`custom-TerminalEmulator`), which was
+    named in the settings and was not there for the new user.
+- The search history of Mousepad, its open files and the keyboard of ibus are taken out of the
+  dconf that is saved.
+- The links to the themes in `/etc/skel` point to Soplos-Dark and Soplos-Light, in the four
+  editions. Boro shows its list of links in "My ISOs" too.
+- Settings saved before get all of this once; what the user changes afterwards is kept.
+
+### Removed
+
+- What was left of fish, Ghostty and Kitty, replaced by Soplos Terminal, in the homes, in
+  `/etc/skel` and in the lists of files.
+- The links to the Orchis themes, replaced by the Soplos ones, in the homes and in `/etc/skel`.
+
 ## [3.0.0-5] - 2026-12-23
 
 ### Fixed

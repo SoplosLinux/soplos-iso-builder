@@ -210,7 +210,7 @@
       "summaryGnome": "Le impostazioni GNOME di {user} si salvano per i nuovi utenti",
       "summaryFiles": "{count} file di {user} si salvano per i nuovi utenti",
       "gnome": "Salvare le impostazioni GNOME per i nuovi utenti",
-      "gnomeHelp": "Come lo script gsettings: il desktop di questo utente passa a /etc/skel, senza la tastiera, le cronologie né i monitor.",
+      "gnomeHelp": "Come lo script gsettings: il desktop di questo utente passa a /etc/skel, senza la tastiera, le cronologie né i monitor. Vengono copiati anche i file dell’elenco.",
       "files": "Salvare le impostazioni del desktop per i nuovi utenti",
       "filesHelp": "I file dell'elenco si copiano dalla home di questo utente in /etc/skel, ciò con cui parte ogni nuovo utente.",
       "user": "Utente",

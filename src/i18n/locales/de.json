@@ -210,7 +210,7 @@
       "summaryGnome": "Die GNOME-Einstellungen von {user} werden für neue Benutzer gespeichert",
       "summaryFiles": "{count} Dateien von {user} werden für neue Benutzer gespeichert",
       "gnome": "Die GNOME-Einstellungen für neue Benutzer speichern",
-      "gnomeHelp": "Wie das Skript gsettings: der Desktop dieses Benutzers kommt nach /etc/skel, ohne Tastatur, Verläufe und Monitore.",
+      "gnomeHelp": "Wie das Skript gsettings: der Desktop dieses Benutzers kommt nach /etc/skel, ohne Tastatur, Verläufe und Monitore. Die Dateien der Liste werden ebenfalls kopiert.",
       "files": "Die Desktop-Einstellungen für neue Benutzer speichern",
       "filesHelp": "Die Dateien der Liste werden aus dem Home dieses Benutzers nach /etc/skel kopiert, womit jeder neue Benutzer beginnt.",
       "user": "Benutzer",
